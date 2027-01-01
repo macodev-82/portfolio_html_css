@@ -109,11 +109,11 @@ const Examples: React.FC = () => {
   return (
     <section id="examples" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
       <Title>{t.websites.examplesTitle}</Title>
-      <Reveal className="mt-5 text-lg text-soft max-w-2xl">{t.websites.examplesIntro}</Reveal>
+      <Reveal className="mt-5 text-lg text-soft max-w-2xl text-pretty">{t.websites.examplesIntro}</Reveal>
 
       <div className="mt-12 space-y-20">
         {EXAMPLES.map((example, index) => (
-          <article key={example.name} className="grid lg:grid-cols-[1.5fr_1fr] gap-10 lg:gap-14 items-center">
+          <article key={example.name} className={`grid ${index % 2 ? 'lg:grid-cols-[1fr_1.5fr]' : 'lg:grid-cols-[1.5fr_1fr]'} gap-10 lg:gap-14 items-center`}>
             <Reveal from={index % 2 ? 'right' : 'left'} className={`min-w-0 ${index % 2 ? 'lg:order-2' : ''}`}>
               <a href={example.url} tabIndex={-1} aria-hidden="true" className="tilt relative block pr-[12%] pb-10">
                 <span className="block rounded-2xl border border-line bg-band p-2 sm:p-3 shadow-2xl shadow-black/25">
@@ -146,7 +146,7 @@ const Examples: React.FC = () => {
       <Reveal className="mt-20">
         <div className="spot rounded-2xl border border-line bg-panel p-7 sm:p-10 flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t.websites.nextTitle}</h3>
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{t.websites.nextTitle}</h3>
             <p className="mt-2 text-lg text-soft">{t.websites.nextBody}</p>
           </div>
           <a href="#contact" className="button button-plain w-full sm:w-auto">{t.websites.want}<ArrowRight className="w-5 h-5" aria-hidden="true" /></a>

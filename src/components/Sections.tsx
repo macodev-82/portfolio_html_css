@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Lightbulb, MonitorSmartphone, UsersRound } from 'lucide-react';
 
-import { FLOWPILOT_URL } from '../content';
+import { EXAMPLES, FLOWPILOT_URL } from '../content';
 import { useLanguage } from '../context/LanguageContext';
 import { EASE, Reveal, useMovement } from '../motion';
 
@@ -84,6 +84,38 @@ export const Project: React.FC = () => {
           </Reveal>
         </div>
       </div>
+    </section>
+  );
+};
+
+/** Every website made so far, each one moving inside its own window. */
+export const Pages: React.FC = () => {
+  const { t, language } = useLanguage();
+  return (
+    <section id="pages" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+      <Title>{t.pages.title}</Title>
+      <Reveal className="mt-5 text-lg text-soft max-w-2xl text-pretty">{t.pages.intro}</Reveal>
+      <div className="mt-12 grid md:grid-cols-2 gap-6 lg:gap-8">
+        {EXAMPLES.map((example, index) => (
+          <Reveal key={example.name} delay={(index % 2) * 0.12} className="h-full">
+            <a href={example.url} className="group tilt spot h-full flex flex-col rounded-2xl border border-line bg-panel p-3 hover:border-accent transition-colors">
+              <span className="page-window block rounded-lg aspect-[16/10]">
+                <img src={`${example.pictures}/page-desktop-${language}.webp`} alt="" width={1280} height={2967} loading="lazy" className="page-scroll" style={{ animationDelay: `${index * -6}s` }} />
+              </span>
+              <span className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 p-4 pt-6">
+                <span>
+                  <strong className="block text-3xl font-extrabold tracking-tight">{example.name}</strong>
+                  <span className="mt-1 block text-soft">{example.kind[language]}</span>
+                </span>
+                <span className="inline-flex items-center gap-2 font-bold text-accent"><span className="underlined">{t.pages.open}</span><ArrowUpRight className="w-5 h-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" /></span>
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-10">
+        <a href="/websites/#examples" className="button button-plain w-full sm:w-auto">{t.pages.all}<ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
+      </Reveal>
     </section>
   );
 };

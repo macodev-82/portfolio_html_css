@@ -8,7 +8,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/marcos-alvarez-6487b518
 /** Only what exists and can be shown. Names inside the pictures are invented. */
 const es = {
   skip: 'Saltar al contenido',
-  nav: { project: 'FlowPilot', services: 'Servicios', process: 'Cómo trabajo', about: 'Sobre mí', contact: 'Contacto' },
+  nav: { project: 'FlowPilot', pages: 'Páginas', services: 'Servicios', process: 'Cómo trabajo', about: 'Sobre mí', contact: 'Contacto' },
   menuOpen: 'Abrir menú',
   menuClose: 'Cerrar menú',
   themeToDark: 'Cambiar a colores oscuros',
@@ -43,6 +43,12 @@ const es = {
     ],
     open: 'Abrir FlowPilot',
     made: 'Next.js, React, TypeScript y PostgreSQL. Hecho con ayuda de herramientas de IA, con 150 pruebas automáticas.',
+  },
+  pages: {
+    title: 'Páginas que puedes abrir',
+    intro: 'Cada una está hecha para un tipo de negocio. Ábrelas en tu teléfono y tócalo todo.',
+    open: 'Abrir la página',
+    all: 'Qué trae cada página',
   },
   services: {
     title: 'Qué puedo hacer por tu negocio',
@@ -112,8 +118,8 @@ const es = {
       caption: 'Así se arma una página. La barbería es inventada.',
       steps: ['Lo que haces, claro desde arriba', 'Tus propias fotos', 'Botones para llamarte y escribirte', 'Lo mismo, también en inglés'],
     },
-    examplesTitle: 'Ábrela y pruébala',
-    examplesIntro: 'El negocio es inventado. La página sí funciona: entra desde tu teléfono y toca todo.',
+    examplesTitle: 'Ábrelas y pruébalas',
+    examplesIntro: 'Los negocios son inventados. Las páginas sí funcionan: entra desde tu teléfono y toca todo.',
     open: 'Abrir la página',
     nextTitle: 'La próxima puede ser la tuya',
     nextBody: 'Te enseño cómo quedaría con el nombre de tu negocio antes de que decidas.',
@@ -142,7 +148,7 @@ export type Content = typeof es;
 
 const en: Content = {
   skip: 'Skip to content',
-  nav: { project: 'FlowPilot', services: 'Services', process: 'How I work', about: 'About me', contact: 'Contact' },
+  nav: { project: 'FlowPilot', pages: 'Websites', services: 'Services', process: 'How I work', about: 'About me', contact: 'Contact' },
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
   themeToDark: 'Switch to dark colors',
@@ -177,6 +183,12 @@ const en: Content = {
     ],
     open: 'Open FlowPilot',
     made: 'Next.js, React, TypeScript and PostgreSQL. Built with the help of AI tools, with 150 automated tests.',
+  },
+  pages: {
+    title: 'Websites you can open',
+    intro: 'Each one is made for a type of business. Open them on your phone and tap everything.',
+    open: 'Open the website',
+    all: 'What each website includes',
   },
   services: {
     title: 'What I can do for your business',
@@ -246,8 +258,8 @@ const en: Content = {
       caption: 'This is how a page comes together. The barbershop is invented.',
       steps: ['What you do, clear from the top', 'Your own photos', 'Buttons to call and write to you', 'The same page, also in Spanish'],
     },
-    examplesTitle: 'Open it and try it',
-    examplesIntro: 'The business is invented. The page does work: open it on your phone and tap everything.',
+    examplesTitle: 'Open them and try them',
+    examplesIntro: 'The businesses are invented. The pages do work: open them on your phone and tap everything.',
     open: 'Open the page',
     nextTitle: 'The next one can be yours',
     nextBody: 'I show you how it would look with the name of your business before you decide.',
@@ -273,7 +285,22 @@ const en: Content = {
 };
 
 /** To show a new project on the websites page, add it here. */
+/** Every website shown in the portfolio. Add a new one on top and it appears on the home page and on /websites/. */
 export const EXAMPLES: { name: string; url: string; pictures: string; kind: Record<Language, string>; body: Record<Language, string>; points: Record<Language, string[]> }[] = [
+  {
+    name: 'Savia',
+    url: '/demos/jardineria-savia/',
+    pictures: '/assets/demos/jardineria-savia',
+    kind: { es: 'Página para una empresa de jardinería', en: 'Website for a gardening business' },
+    body: {
+      es: 'Al abrirla, un patio abandonado se corta franja por franja hasta quedar perfecto. El cliente marca en un plano qué partes quiere cuidar y su mensaje se escribe solo.',
+      en: 'When it opens, an abandoned yard is mowed strip by strip until it looks perfect. The customer marks on a plan which parts need care, and the message writes itself.',
+    },
+    points: {
+      es: ['Plano del patio que se toca', 'Qué necesita el jardín cada mes', 'Pedido de precio por WhatsApp'],
+      en: ['A yard plan you can tap', 'What the garden needs each month', 'Price request by WhatsApp'],
+    },
+  },
   {
     name: 'Marea',
     url: '/demos/limpieza-marea/',

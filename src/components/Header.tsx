@@ -46,7 +46,7 @@ export const Header: React.FC<{ sections: HeaderLink[]; home?: string }> = ({ se
           <Logo short />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {links.map(({ id, label, href }) => (
             <a key={id} href={href} aria-current={current === id ? 'true' : undefined} className="relative px-3.5 py-3 text-[0.95rem] font-semibold text-soft hover:text-ink transition-colors aria-[current=true]:text-ink">
               {label}
@@ -75,7 +75,7 @@ export const Header: React.FC<{ sections: HeaderLink[]; home?: string }> = ({ se
             </AnimatePresence>
           </button>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="phone-menu" aria-label={open ? t.menuClose : t.menuOpen}
-            className="lg:hidden h-11 w-11 grid place-items-center rounded-lg border border-line cursor-pointer">
+            className="xl:hidden h-11 w-11 grid place-items-center rounded-lg border border-line cursor-pointer">
             {open ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
@@ -84,7 +84,7 @@ export const Header: React.FC<{ sections: HeaderLink[]; home?: string }> = ({ se
 
       <AnimatePresence>
         {open && (
-          <motion.nav id="phone-menu" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={{ duration: 0.35, ease: EASE }} className="lg:hidden overflow-hidden border-t border-line">
+          <motion.nav id="phone-menu" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={{ duration: 0.35, ease: EASE }} className="xl:hidden overflow-hidden border-t border-line">
             <div className="px-4 py-3">
               {links.map(({ id, label, href }, index) => (
                 <motion.a key={id} href={href} onClick={() => setOpen(false)} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * index, ease: EASE }} className="block py-3.5 text-lg font-bold border-b border-line last:border-0">

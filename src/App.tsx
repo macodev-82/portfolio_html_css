@@ -4,10 +4,10 @@ import { Contact } from './components/Contact';
 import { Cv } from './components/Cv';
 import { Hero, Trades } from './components/Hero';
 import { Layout } from './components/Layout';
-import { About, Process, Project, Services } from './components/Sections';
+import { About, Pages, Process, Project, Services } from './components/Sections';
 import { useLanguage } from './context/LanguageContext';
 
-const SECTIONS = ['project', 'services', 'process', 'about', 'contact'] as const;
+const SECTIONS = ['project', 'pages', 'services', 'process', 'about', 'contact'] as const;
 
 export default function App() {
   const { t } = useLanguage();
@@ -19,6 +19,7 @@ export default function App() {
       <Hero onOpenCv={openCv} />
       <Trades />
       <Project />
+      <Pages />
       <Services />
       <Process />
       <About onOpenCv={openCv} />
