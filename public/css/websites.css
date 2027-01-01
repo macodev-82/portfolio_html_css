@@ -1064,34 +1064,34 @@
 /* Light theme — "premium ivory" retint, matching main/src/index.css ----- */
 
 [data-theme="light"] .websites-page {
-  --page-background:       #faf8f2;
-  --elevated-background:   #fcfcfa;
-  --surface-background:    #eef2f6;
-  --surface-highlight:     #e2e8f0;
+  --page-background:       #cdd9e8;
+  --elevated-background:   #dde6f1;
+  --surface-background:    #c3d0e1;
+  --surface-highlight:     #a9bad0;
   --surface-soft:          rgba(15, 23, 42, 0.025);
   --surface-hover:         rgba(245, 158, 11, 0.05);
-  --surface-control:       rgba(255, 255, 255, 0.85);
-  --surface-panel:         rgba(252, 252, 250, 0.96);
-  --surface-inset:         rgba(238, 242, 246, 0.9);
-  --footer-background:     #eef2f6;
+  --surface-control:       rgba(225, 233, 243, 0.9);
+  --surface-panel:         rgba(225, 233, 243, 0.96);
+  --surface-inset:         rgba(195, 208, 225, 0.9);
+  --footer-background:     #c3d0e1;
 
-  --text-primary:   #0f172a;
-  --text-secondary: #475569;
-  --text-subtle:    #475569;
-  --text-muted:     #64748b;
-  --text-faint:     #94a3b8;
+  --text-primary:   #101d33;
+  --text-secondary: #33445e;
+  --text-subtle:    #33445e;
+  --text-muted:     #3d4f6a;
+  --text-faint:     #4a5c78;
 
-  --border-default:   #e2e8f0;
-  --border-soft:      rgba(226, 232, 240, 0.8);
-  --border-strong:    #cbd5e1;
+  --border-default:   #a9bad0;
+  --border-soft:      rgba(169, 186, 208, 0.8);
+  --border-strong:    #93a7c0;
 
-  --accent-text:         #d97706;
-  --accent-text-muted:   rgba(180, 83, 9, 0.85);
+  --accent-text:         #8f3d00;
+  --accent-text-muted:   #8f3d00;
 
-  --secondary-accent-text: #0284c7;
+  --secondary-accent-text: #0a4f85;
 
-  --header-background:          rgba(250, 248, 242, 0.9);
-  --header-background-scrolled: rgba(250, 248, 242, 0.97);
+  --header-background:          rgba(205, 217, 232, 0.9);
+  --header-background-scrolled: rgba(205, 217, 232, 0.97);
   --control-text:                #1e293b;
   --control-border:              rgba(203, 213, 225, 0.9);
   --nav-text:                    #334155;
@@ -1105,14 +1105,14 @@
   /* ── Compatibility aliases (light theme) — see dark-mode note above ─── */
   --first-color-25:   rgba(217, 119, 6, 0.25);
   --first-color-30:   rgba(217, 119, 6, 0.3);
-  --title-color:      #0f172a;
-  --text-color:       #64748b;
+  --title-color:      #101d33;
+  --text-color:       #3d4f6a;
   --text-color-light: #334155;
-  --body-color:       #faf8f2;
-  --container-color:  #eef2f6;
-  --container-color-alt: #e2e8f0;
-  --border-color:      #e2e8f0;
-  --border-color-soft: rgba(226, 232, 240, 0.8);
+  --body-color:       #cdd9e8;
+  --container-color:  #c3d0e1;
+  --container-color-alt: #a9bad0;
+  --border-color:      #a9bad0;
+  --border-color-soft: rgba(169, 186, 208, 0.8);
 
   --footer-surface: linear-gradient(180deg, rgba(217, 119, 6, 0.03), transparent 42%), var(--footer-background);
 }
@@ -1279,4 +1279,25 @@
   .websites-page .studio-button:hover {
     transform: none;
   }
+}
+
+
+/* Movement that follows the scroll. Browsers without it simply show the page still. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .websites-page main section:not(.websites-hero) :is(h2, article, .container > div > p, li:not(li li)) {
+      animation: websites-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  @keyframes websites-rise { from { opacity: 0; transform: translateY(46px); } }
+
+  .websites-page .websites-hero-grid > :first-child > * { animation: websites-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .websites-page .websites-hero-grid > :first-child > :nth-child(2) { animation-delay: 0.1s; }
+  .websites-page .websites-hero-grid > :first-child > :nth-child(3) { animation-delay: 0.22s; }
+  .websites-page .websites-hero-grid > :first-child > :nth-child(n + 4) { animation-delay: 0.34s; }
+  .websites-page .websites-hero-grid > :last-child { animation: websites-enter-right 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes websites-enter { from { opacity: 0; transform: translateY(34px); } }
+  @keyframes websites-enter-right { from { opacity: 0; transform: translateX(70px) rotate(2deg); } }
 }

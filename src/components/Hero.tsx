@@ -1,229 +1,123 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, Mail, Pause, PhoneCall, Play, UserPlus } from 'lucide-react';
+
 import { useLanguage } from '../context/LanguageContext';
-import { useNotifications } from '../context/NotificationContext';
-import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Check } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { SectionGlow } from './Atmosphere';
-import { FLOWPILOT_URL } from '../data/translations';
+import { EASE, useLoop, useMovement } from '../motion';
 
-interface HeroProps {
-  onOpenResume: () => void;
-}
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+/** The last word changes; the space for the longest one is always reserved. */
+const Ending: React.FC<{ endings: string[] }> = ({ endings }) => {
+  const word = endings[useLoop(endings.length, 3200)];
+  const longest = endings.reduce((a, b) => (b.length > a.length ? b : a));
+  return (
+    <>
+      <span className="sr-only">{endings[0]}</span>
+      <span aria-hidden="true" className="relative inline-block whitespace-nowrap text-accent">
+        <span className="invisible">{longest}</span>
+        <span key={word} className="absolute left-0 top-0">
+          {[...word].map((letter, index) => (
+            <span key={index} className="letter" style={{ '--i': index } as React.CSSProperties}>{letter}</span>
+          ))}
+        </span>
+      </span>
+    </>
+  );
+};
+
+const STORY_ICONS = [UserPlus, Mail, PhoneCall];
+
+/** The product at work: a customer arrives, you are told, you win the job. */
+const Scene: React.FC = () => {
   const { t, language } = useLanguage();
-  const { addToast } = useNotifications();
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('maahcodev@gmail.com');
-    setCopiedEmail(true);
-    addToast({
-      title: t.hero.terminal.emailCopiedTitle,
-      message: t.hero.terminal.emailCopiedDesc,
-      type: 'success',
-    });
-    confetti({
-      particleCount: 35,
-      spread: 60,
-      origin: { y: 0.7 }
-    });
-    setTimeout(() => setCopiedEmail(false), 3000);
-  };
-
-  const coreStack = [
-    { name: 'Python', primary: true },
-    { name: 'FastAPI', primary: true },
-    { name: 'HTML', primary: false },
-    { name: 'CSS', primary: false },
-    { name: 'JavaScript', primary: false },
-    { name: 'Git', primary: false },
-    { name: 'Linux', primary: false },
-  ];
+  const { moving, setMoving } = useMovement();
+  const step = useLoop(3, 2600);
+  const { scrollY } = useScroll();
+  const slow = useTransform(scrollY, [0, 700], [0, -36]);
+  const fast = useTransform(scrollY, [0, 700], [0, -96]);
+  const Icon = STORY_ICONS[step];
+  const message = t.hero.story[step];
 
   return (
-    <section
-      id="hero"
-      className="relative isolate pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden"
-    >
-      {/* Background ambient accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[800px] h-[400px] bg-gradient-to-tr from-amber-500/10 via-sky-500/5 to-emerald-500/10 blur-3xl pointer-events-none -z-10 rounded-full" />
-      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none -z-10" />
-      <SectionGlow variant="hero" />
+    <figure className="min-w-0">
+      <div className="tilt relative pr-[14%] pb-20 sm:pb-16">
+        <motion.div initial={{ opacity: 0, x: 70, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ duration: 1.1, delay: 0.25, ease: EASE }}>
+          <motion.img style={{ y: slow }} src={`/assets/demos/flowpilot/today-desktop-${language}.webp`} alt={t.hero.alt} width={1600} height={1000} className="w-full h-auto rounded-xl border border-line shadow-2xl shadow-black/25" />
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 90 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.55, ease: EASE }} className="absolute right-0 bottom-6 w-[31%]">
+          <motion.div style={{ y: fast }}>
+            <img src={`/assets/demos/flowpilot/today-phone-${language}.webp`} alt="" width={780} height={1520} className="bob w-full h-auto rounded-[1.1rem] border-4 border-[#101d33] shadow-2xl shadow-black/40" />
+          </motion.div>
+        </motion.div>
 
-      {/* Sparse decorative technical marks — abstract, non-factual, pure decoration */}
-      <div aria-hidden="true" className="hidden lg:flex absolute top-20 right-10 -z-10 font-mono text-[10px] atmos-mark select-none pointer-events-none items-center gap-1">
-        <span>+</span>
-        <span className="opacity-70">grid_ref::0x1a</span>
-      </div>
-      <div aria-hidden="true" className="hidden lg:block absolute bottom-10 left-6 -z-10 font-mono text-[10px] atmos-mark select-none pointer-events-none">
-        ~/maahcodev/portfolio
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-          {/* Left Column: Bio, Title & CTAs */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-
-            {/* Status and Creator Badge */}
-            <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                {t.hero.badge}
+        <div aria-hidden="true" className="absolute left-0 sm:-left-5 bottom-2 w-[min(19rem,66%)] h-20">
+          <AnimatePresence mode="popLayout">
+            <motion.div key={step} initial={{ opacity: 0, y: 34, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -26, scale: 0.94 }} transition={{ duration: 0.55, ease: EASE }}
+              className="flex items-center gap-3 p-3 rounded-xl bg-panel border border-line shadow-xl shadow-black/25">
+              <span className={`h-11 w-11 shrink-0 grid place-items-center rounded-lg ${step === 2 ? 'bg-[#0b7a52] text-white' : 'bg-[#ff9e1b] text-[#16120a]'}`}>
+                <Icon className="w-5 h-5" />
               </span>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                {t.hero.sub}
+              <span className="min-w-0 leading-snug">
+                <strong className="block text-sm">{message.who}</strong>
+                <span className="block text-sm text-soft">{message.what}</span>
               </span>
-            </div>
-
-            {/* Display Title with Serif + Sans Pairing */}
-            <div className="space-y-1">
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-balance text-slate-900 dark:text-slate-50 leading-[1.1]">
-                <span className="font-serif italic font-normal text-amber-600 dark:text-amber-400 mr-2 sm:mr-3">
-                  {t.hero.titlePrimary}
-                </span>{' '}
-                <br />
-                <span className="font-sans font-extrabold text-slate-900 dark:text-white">
-                  {t.hero.titleSecondary}
-                </span>
-              </h1>
-            </div>
-
-            {/* Description */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed font-normal">
-              {t.hero.description}
-            </p>
-
-            {/* Two visitors, two ways in: a business first, then whoever is hiring. */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                id="hero-btn-business"
-                href="/websites/"
-                className="btn-sheen inline-flex items-center justify-center gap-2 min-h-12 w-full sm:w-auto px-6 rounded-lg bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-base transition-all shadow-sm hover:shadow-md hover:shadow-amber-500/20 active:scale-[0.98]"
-              >
-                <span>{t.hero.btnBusiness}</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                id="hero-btn-view-projects"
-                href="#projects"
-                className="inline-flex items-center justify-center min-h-12 w-full sm:w-auto px-6 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-base border border-slate-300 dark:border-slate-700 transition-all active:scale-[0.98]"
-              >
-                {t.hero.btnViewProjects}
-              </a>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              {t.hero.hireNote}{' '}
-              <button
-                id="hero-btn-open-resume"
-                onClick={onOpenResume}
-                className="inline-block py-1 font-bold text-amber-700 dark:text-amber-400 underline underline-offset-4"
-              >
-                {t.hero.btnResume}
-              </button>
-            </p>
-
-            {/* Core Stack Tags & Social Links */}
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold">
-                  {t.hero.coreStackTitle}
-                </span>
-
-                {/* Social Channel Links */}
-                <div className="flex items-center gap-2">
-                  <a
-                    id="hero-social-github"
-                    href="https://github.com/macodev-82"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    title="GitHub: macodev-82"
-                    aria-label="Perfil de GitHub"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a
-                    id="hero-social-linkedin"
-                    href="https://www.linkedin.com/in/marcos-alvarez-6487b5185"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    title="LinkedIn: Marcos Alvarez"
-                    aria-label="Perfil de LinkedIn"
-                  >
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <button
-                    id="hero-social-copy-email"
-                    onClick={handleCopyEmail}
-                    className="flex items-center gap-1 p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    title="Copiar email: maahcodev@gmail.com"
-                    aria-label={t.hero.terminal.copyEmailAriaLabel}
-                  >
-                    {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Mail className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Stack Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                {coreStack.map((item) => (
-                  <span
-                    key={item.name}
-                    className={`px-2.5 py-1 rounded-md text-xs font-mono font-medium transition-colors ${
-                      item.primary
-                        ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60'
-                    }`}
-                  >
-                    {item.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right column: the product itself, not a drawing of one. */}
-          <figure className="lg:col-span-5 min-w-0 space-y-4">
-            <div className="relative pb-10 pr-16 sm:pr-24">
-              <img
-                src={`/assets/demos/flowpilot/today-desktop-${language}.webp`}
-                alt={t.hero.showcase.alt}
-                width={1600}
-                height={1000}
-                className="w-full h-auto rounded-xl border border-slate-300 dark:border-slate-700 shadow-xl"
-              />
-              <img
-                src={`/assets/demos/flowpilot/today-phone-${language}.webp`}
-                alt=""
-                width={780}
-                height={1520}
-                className="absolute right-0 bottom-0 w-[32%] h-auto rounded-2xl border-4 border-slate-900 shadow-2xl"
-              />
-            </div>
-            <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
-              <span>
-                <strong className="text-slate-900 dark:text-white">{t.hero.showcase.caption}</strong>
-                <span className="block">{t.hero.showcase.note}</span>
-              </span>
-              <a
-                id="hero-open-flowpilot"
-                href={FLOWPILOT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-11 font-bold text-amber-700 dark:text-amber-400 underline underline-offset-4"
-              >
-                {t.hero.showcase.open}
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </figcaption>
-          </figure>
-
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
+      <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-soft">
+        {t.hero.caption}
+        <button type="button" onClick={() => setMoving(!moving)} aria-label={moving ? t.pause : t.play} title={moving ? t.pause : t.play} className="shrink-0 h-11 w-11 grid place-items-center rounded-lg border border-line cursor-pointer hover:text-ink motion-reduce:hidden">
+          {moving ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
+        </button>
+      </figcaption>
+    </figure>
+  );
+};
+
+export const Hero: React.FC<{ onOpenCv: () => void }> = ({ onOpenCv }) => {
+  const { t, language } = useLanguage();
+  return (
+    <section id="hero" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 lg:pb-20 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
+      <div className="min-w-0">
+        <h1 key={language} className="text-[2.6rem] sm:text-6xl xl:text-[4.1rem] leading-[1.06] font-extrabold tracking-tight">
+          <motion.span {...rise(0.05)} className="block font-serif italic font-normal text-accent text-[min(2.6rem,9.4vw)] sm:text-[1em]">{t.hero.lead}</motion.span>
+          <motion.span {...rise(0.18)} className="block">{t.hero.title} <Ending endings={t.hero.endings} /></motion.span>
+        </h1>
+        <motion.p {...rise(0.32)} className="mt-6 text-lg leading-relaxed text-soft max-w-xl">{t.hero.intro}</motion.p>
+        <motion.div {...rise(0.44)} className="mt-8 flex flex-wrap gap-3">
+          <a href="/websites/" className="button button-main w-full sm:w-auto">{t.hero.business}<ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
+          <a href="#project" className="button button-plain w-full sm:w-auto">{t.hero.project}</a>
+        </motion.div>
+        <motion.p {...rise(0.56)} className="mt-6 text-soft">
+          {t.hero.hire}{' '}
+          <button type="button" onClick={onOpenCv} className="underlined font-bold text-accent cursor-pointer">{t.hero.cv}</button>
+        </motion.p>
+      </div>
+      <Scene />
     </section>
+  );
+};
+
+/** The list is read once; the second copy only closes the loop. */
+export const Trades: React.FC = () => {
+  const { t } = useLanguage();
+  return (
+    <div className="edge border-y border-line bg-band py-5">
+      <div className="marquee"><div className="marquee-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+            {t.trades.map((trade) => (
+              <li key={trade} className="px-7 text-xl sm:text-2xl font-extrabold whitespace-nowrap text-soft">{trade}</li>
+            ))}
+          </ul>
+        ))}
+      </div></div>
+    </div>
   );
 };

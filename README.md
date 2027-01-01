@@ -1,45 +1,32 @@
 # Maahcodev Portfolio
 
-Personal portfolio landing page for **Marcos Alvarez — Maahcodev**, for two visitors: service businesses in Miami that need a website or a simple system, and teams hiring a Python / full-stack developer.
+Personal page of **Marcos Alvarez (Maahcodev)**, for two visitors: service businesses in Miami that need a website or a simple system, and teams hiring a web developer.
 
 **Live website:** https://maahcodev.dev/
 
-## Overview
+## What is inside
 
-This portfolio presents Maahcodev's technical capabilities, selected private projects in active development, available services, development workflow, and contact channels.
+- The home page (`src/`): FlowPilot, services, how the work goes, about, contact form and a printable résumé
+- The page for businesses (`public/websites/`) and an example cleaning website (`public/demos/limpieza-marea/`)
+- Spanish and English, light and dark colors, phone to desktop
+- Movement with a pause button; it also respects the device's "reduce motion" setting
 
-The interface follows a terminal-editorial visual direction and is designed to remain clear, accessible, responsive, and usable across desktop, tablet, and mobile devices.
-
-## Main features
-
-- Spanish and English interface
-- Dark and light themes with local preference persistence
-- Responsive layout from small mobile screens to desktop
-- Accessible mobile navigation and keyboard interaction
-- Reusable project case-study dialog
-- Reduced-motion support
-- Contact form powered by Formspree
-- SEO, Open Graph, and Twitter metadata
-- Custom Maahcodev branding and favicon
+All texts live in `src/content.ts`. Colors live at the top of `src/index.css`.
 
 ## Technologies
 
-- HTML5
-- CSS3
-- JavaScript
-- Formspree
-- Google Fonts
-
-The projects presented inside the portfolio also reflect practical work with technologies such as Python, FastAPI, HTTPX, pytest, Jinja2, Tailwind CSS, Git, Linux, and Ubuntu.
-
-## Featured work
-
-FlowPilot is live at https://www.flowpilotplatform.com. The other featured projects are private. The portfolio presents sanitized descriptions, documented milestones, verified features, and technology summaries without exposing private repositories or sensitive infrastructure.
+React, TypeScript, Vite, Tailwind CSS, Motion, and Formspree for the contact form.
 
 ## Run locally
 
-From the project root:
+```bash
+npm install
+npm run dev
+```
+
+To check before publishing:
 
 ```bash
-python3 -m http.server 8011
+npx tsc --noEmit
+npm run build
 ```
