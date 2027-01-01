@@ -30,7 +30,7 @@ elif what=='filter':
     for sx in(-1,1): box((w,L,.045),(sx*(L/2-w/2),0,.03),cardm,.003); box((L-2*w,w,.045),(0,sx*(L/2-w/2),.0298),cardm,.003)
     med=N('media'); mv=med.coord('Object'); base=med.mix(med.noise(220,2,.6,mv),hexc('#cdd6d8'),hexc('#e3e8e7'))
     if old:
-        d1=med.noise(5,7,.68,mv); d2=med.noise(60,4,.7,mv); base=med.mix(med.ramp(d1,[(.2,(.72,.72,.72)),(.6,(1,1,1))]),base,med.mix(d2,hexc('#4a4336'),hexc('#8a7d66')))
+        d1=med.noise(5,7,.68,mv); d2=med.noise(60,4,.7,mv); d3=med.noise(420,3,.8,mv); dust=med.mix(d2,hexc('#3b352b'),hexc('#857860')); dust=med.mix(med.ramp(d3,[(.5,(0,0,0)),(.72,(.8,.8,.8))]),dust,hexc('#a89b82')); base=med.mix(med.ramp(d1,[(.25,(.62,.62,.62)),(.55,(1,1,1))]),base,dust)
     med.p(Base_Color=base,Roughness=1,Sheen_Weight=.3); med.bump(med.noise(260 if not old else 90,3,.7,mv),.3 if not old else .9,.003 if not old else .008)
     vs=[];fs=[]; n=27; a=L/2-w-.002; rows=90
     for i in range(n*2+1):
@@ -43,10 +43,6 @@ elif what=='filter':
     wire=plain('wire','#c2c7c9' if not old else '#6b665b',.35,1)
     for k in range(1,6): y=-a+2*a*k/6; tube([(-a,y,.051),(0,y,.0512),(a,y,.051)],.0013,wire)
     for k in range(1,6): x=-a+2*a*k/6; tube([(x,-a,.0515),(x,0,.0517),(x,a,.0515)],.0013,wire)
-    if old:
-        fz=plain('fuzz','#5d564a',1); 
-        for k in range(900):
-            x,y=random.uniform(-a,a),random.uniform(-a,a); r=random.uniform(.002,.008); g=random.uniform(0,6.3); tube([(x,y,.05),(x+r*math.cos(g),y+r*math.sin(g),.056+random.uniform(0,.006)),(x+2*r*math.cos(g+.8),y+2*r*math.sin(g+.8),.05)],.00045,fz,res=3)
     camera((.0,-.44,.98),(0,-.01,.02),58); render(out,W,H,S,.1)
 else:
     hot=what=='hot'; detail=arg=='split'
@@ -131,6 +127,7 @@ else:
         l=sun((0,0,0),15,.8,'#ff9a45'); l.rotation_euler=(Vector((0,0,0))-Vector((-.52,.62,.36))).to_track_quat('-Z','Y').to_euler(); world('#e0905a',.62); area(((wx0+wx1)/2,Y1+.35,1.3),((wx0+wx1)/2+.8,-2,.7),(2.5,2.4),150,'#ffab66'); area((.5,-4.3,2.2),(.6,1,1),(3.5,1.5),42,'#ffb27a')
     else:
         l=sun((0,0,0),2.6,2.2,'#f2f6ff'); l.rotation_euler=(Vector((0,0,0))-Vector((-.52,.62,.36))).to_track_quat('-Z','Y').to_euler(); world('#a9c8dc',.95); area(((wx0+wx1)/2,Y1+.35,1.3),((wx0+wx1)/2+.8,-2,.7),(2.5,2.4),120,'#cfe7fb'); area((.5,-4.3,2.2),(.6,1,1),(3.5,1.5),62,'#dcebf5')
+    if detail: area((-.9,-.2,2.5),(1.3,1.5,2.2),(.9,.9),34,'#fff3df'); area((2.9,.3,1.6),(1.3,1.5,2.2),(.6,1.2),12,'#bfe0f5')
     if detail: camera((.1,-1.15,1.72),(1.2,1.5,2.24),84,6,(1.1,1.42,2.2))
     else: camera((-.25,-4.35,1.32),(-.25,1.6,1.32),25.5,shift=(0,-.005))
     render(out,W,H,S,(.62 if hot else .95))
