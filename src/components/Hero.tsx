@@ -66,7 +66,7 @@ const Scene: React.FC = () => {
           </motion.div>
         </motion.div>
 
-        <div aria-hidden="true" className="absolute left-0 sm:-left-5 bottom-2 w-[min(19rem,66%)] h-20">
+        <div aria-hidden="true" className="absolute left-0 lg:-left-5 bottom-2 w-[min(19rem,66%)] h-20">
           <AnimatePresence mode="popLayout">
             <motion.div key={step} initial={{ opacity: 0, y: 34, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -26, scale: 0.94 }} transition={{ duration: 0.55, ease: EASE }}
               className="flex items-center gap-3 p-3 rounded-xl bg-panel border border-line shadow-xl shadow-black/25">
@@ -95,7 +95,7 @@ export const Hero: React.FC<{ onOpenCv: () => void }> = ({ onOpenCv }) => {
     <section id="hero" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 lg:pb-20 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
       <div className="min-w-0">
         <h1 key={language} className="text-[2.6rem] sm:text-6xl xl:text-[4.1rem] leading-[1.06] font-extrabold tracking-tight">
-          <motion.span {...rise(0.05)} className="block font-serif italic font-normal text-accent text-[min(2.6rem,9.4vw)] sm:text-[1em]">{t.hero.lead}</motion.span>
+          <motion.span {...rise(0.05)} className="block font-serif italic font-normal text-accent text-[min(2.6rem,9.4vw)] sm:text-[1em] lg:text-[0.88em] lg:leading-[1.2] lg:whitespace-nowrap">{t.hero.lead}</motion.span>
           <motion.span {...rise(0.18)} className="block">{t.hero.title} <Ending endings={t.hero.endings} /></motion.span>
         </h1>
         <motion.p {...rise(0.32)} className="mt-6 text-lg leading-relaxed text-soft max-w-xl">{t.hero.intro}</motion.p>

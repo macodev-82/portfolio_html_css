@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Armchair, ArrowRight, ArrowUpRight, Check, Images, Languages, MessageCircle, Phone, Scissors, Type } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Images, Languages, MessageCircle, Phone, Type } from 'lucide-react';
 
 import { Contact } from './components/Contact';
 import { Ending, PauseButton, rise, Trades } from './components/Hero';
@@ -57,15 +57,11 @@ const Builder: React.FC = () => {
               </AnimatePresence>
             </motion.div>
             <motion.div {...appear(1)} className="mt-6 grid grid-cols-[1.4fr_1fr_1fr] gap-3 h-32 sm:h-44">
-              <span className="rounded-xl bg-[#24589c] grid place-items-center overflow-hidden">
-                <span className="grid justify-items-center">
-                  <span className="w-10 h-3 rounded-t-full bg-[#dfe7f1]" />
-                  <span className="pole w-8 h-16 sm:h-24" />
-                  <span className="w-10 h-3 rounded-b-full bg-[#dfe7f1]" />
+              {['chair', 'pole', 'tools'].map((photo, index) => (
+                <span key={photo} className="block rounded-xl overflow-hidden">
+                  <img src={`/assets/demos/barberia/${photo}.webp`} alt="" width={index ? 480 : 760} height={index ? 440 : 540} className="photo h-full w-full object-cover" style={{ '--i': index, objectPosition: photo === 'tools' ? '12% 50%' : '50% 50%' } as React.CSSProperties} />
                 </span>
-              </span>
-              <span className="rounded-xl bg-[#ff9e1b] text-[#16120a] grid place-items-center"><Scissors className="snip w-10 h-10 sm:w-12 sm:h-12" strokeWidth={1.6} /></span>
-              <span className="rounded-xl bg-[#0b7a52] text-white grid place-items-center"><Armchair className="w-10 h-10 sm:w-12 sm:h-12" strokeWidth={1.6} /></span>
+              ))}
             </motion.div>
             <motion.div {...appear(2)} className="mt-6 grid grid-cols-2 gap-3 font-bold">
               <span className="h-12 rounded-xl bg-ink text-page flex items-center justify-center gap-2"><Phone className="w-5 h-5" />{shop.call}</span>
@@ -73,7 +69,7 @@ const Builder: React.FC = () => {
             </motion.div>
           </div>
         </div>
-        <div className="absolute left-3 sm:-left-5 bottom-0 w-[min(21rem,88%)] h-18">
+        <div className="absolute left-3 lg:-left-5 bottom-0 w-[min(21rem,88%)] h-18">
           <AnimatePresence mode="popLayout">
             <motion.div key={step} initial={{ opacity: 0, y: 30, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -24, scale: 0.94 }} transition={{ duration: 0.5, ease: EASE }} className="flex items-center gap-3 p-3 rounded-xl bg-panel border border-line shadow-xl shadow-black/25">
               <span className="h-11 w-11 shrink-0 grid place-items-center rounded-lg bg-[#ff9e1b] text-[#16120a]"><Icon className="w-5 h-5" /></span>

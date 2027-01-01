@@ -48,6 +48,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 main, footer { overflow-x: clip; }
+p, li { text-wrap: pretty; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); }
 *:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
@@ -108,15 +109,13 @@ a:hover .logo path { animation-name: logo-draw-again; animation-delay: calc(var(
 .page-scroll { display: block; width: 100%; height: auto; animation: page-scroll 24s ease-in-out infinite alternate; }
 .page-window:hover .page-scroll { animation-play-state: paused; }
 @keyframes page-scroll { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
-.pole { background: repeating-linear-gradient(-45deg, #c8323c 0 9px, #f4f7fb 9px 18px, #24589c 18px 27px, #f4f7fb 27px 36px); background-size: 50.91px 50.91px; animation: pole 1.8s linear infinite; }
-@keyframes pole { to { background-position: 0 -50.91px; } }
-.snip { animation: snip 1.6s ease-in-out infinite; }
-@keyframes snip { 50% { transform: rotate(-16deg) scale(1.08); } }
+.photo { animation: photo 14s ease-in-out calc(var(--i) * -3s) infinite alternate; }
+@keyframes photo { from { transform: scale(1); } to { transform: scale(1.14); } }
 
 /* ---------- Stop button and reduced motion ---------- */
 /* Written one by one: ::before and ::after do not work inside :is(). */
 [data-moving='false'] .backdrop::before, [data-moving='false'] .backdrop::after, [data-moving='false'] .edge::after, [data-moving='false'] .button-main::after,
-[data-moving='false'] :is(.bob, .marquee-track, .page-scroll, .pole, .snip) { animation-play-state: paused; }
+[data-moving='false'] :is(.bob, .marquee-track, .page-scroll, .photo) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }

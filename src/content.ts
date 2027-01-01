@@ -47,7 +47,7 @@ const es = {
   services: {
     title: 'Qué puedo hacer por tu negocio',
     items: [
-      { title: 'Tu página web', body: 'Una página clara en español e inglés, que se ve bien en el teléfono y tiene botones para llamarte o escribirte.', link: 'Ver páginas de ejemplo', href: '/websites/' },
+      { title: 'Tu página web', body: 'Una página clara en español e inglés, que se ve bien en el teléfono y tiene botones para llamarte o escribirte.', link: 'Ver ejemplos', href: '/websites/' },
       { title: 'Un sistema para tus clientes', body: 'Un enlace donde te dejan sus datos, un aviso cuando llegan y una lista para saber a quién falta llamar.', link: 'Conocer FlowPilot', href: FLOWPILOT_URL },
       { title: 'Algo a tu medida', body: 'Dime qué tarea repites todos los días. Miramos juntos si se puede hacer sola y cuánto costaría.', link: 'Contarme tu idea', href: '#contact' },
     ],
@@ -154,7 +154,7 @@ const en: Content = {
     title: 'so your business stops losing',
     endings: ['customers.', 'calls.', 'jobs.'],
     intro: 'I am Marcos Alvarez, a web developer in Miami. I build websites in English and Spanish, and simple systems that tell you when a customer arrives.',
-    business: 'I need something for my business',
+    business: 'Something for my business',
     project: 'See what I do',
     hire: 'Hiring a developer?',
     cv: 'See my résumé',
@@ -181,7 +181,7 @@ const en: Content = {
   services: {
     title: 'What I can do for your business',
     items: [
-      { title: 'Your website', body: 'A clear site in English and Spanish that looks right on a phone, with buttons to call or write to you.', link: 'See example websites', href: '/websites/' },
+      { title: 'Your website', body: 'A clear site in English and Spanish that looks right on a phone, with buttons to call or write to you.', link: 'See examples', href: '/websites/' },
       { title: 'A system for your customers', body: 'A link where they leave their details, a notice when they arrive, and a list of who is still waiting for a call.', link: 'Get to know FlowPilot', href: FLOWPILOT_URL },
       { title: 'Something made for you', body: 'Tell me which task you repeat every day. We look together at whether it can run by itself and what it would cost.', link: 'Tell me your idea', href: '#contact' },
     ],

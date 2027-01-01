@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Lightbulb, MonitorSmartphone, UsersRound } from 'lucide-react';
 
 import { FLOWPILOT_URL } from '../content';
@@ -64,7 +64,7 @@ export const Project: React.FC = () => {
                 <Reveal from="right" delay={index * 0.1}>
                   <button type="button" onClick={() => setStep(index)} aria-pressed={step === index} className="spot relative w-full text-left rounded-xl p-5 cursor-pointer border border-transparent transition-colors aria-pressed:bg-panel aria-pressed:border-line overflow-hidden">
                     <span className="flex gap-4">
-                      <span className={`h-9 w-9 shrink-0 grid place-items-center rounded-full font-extrabold transition-colors ${step === index ? 'bg-[#ff9e1b] text-[#16120a]' : 'bg-band text-soft'}`}>{index + 1}</span>
+                      <span className={`h-9 w-9 shrink-0 grid place-items-center rounded-full font-extrabold transition-colors ${step === index ? 'bg-[#ff9e1b] text-[#16120a]' : 'bg-band text-soft ring-1 ring-line'}`}>{index + 1}</span>
                       <span>
                         <strong className="block text-lg leading-9">{item.title}</strong>
                         <span className="block text-soft leading-relaxed">{item.body}</span>
@@ -122,17 +122,17 @@ export const Services: React.FC = () => {
 
 export const Process: React.FC = () => {
   const { t } = useLanguage();
-  const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.75', 'end 0.55'] });
-  const drawn = useSpring(scrollYProgress, { stiffness: 110, damping: 26 });
   return (
     <section id="process" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
       <Title>{t.process.title}</Title>
-      <ol ref={ref} className="relative mt-12 space-y-12 pl-16 sm:pl-24">
-        <span aria-hidden="true" className="absolute left-[1.45rem] sm:left-[1.95rem] top-2 bottom-2 w-0.5 bg-line" />
-        <motion.span aria-hidden="true" style={{ scaleY: drawn }} className="absolute left-[1.45rem] sm:left-[1.95rem] top-2 bottom-2 w-0.5 origin-top bg-[#ff9e1b]" />
+      <ol className="relative mt-12 space-y-12 pl-16 sm:pl-24">
         {t.process.steps.map((step, index) => (
           <li key={step.title} className="relative">
+            {index < t.process.steps.length - 1 && (
+              <span aria-hidden="true" className="absolute -left-[2.56rem] sm:-left-[4.06rem] top-6 -bottom-18 w-0.5 bg-line">
+                <motion.span initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.9, delay: 0.25, ease: EASE }} className="block h-full origin-top bg-[#ff9e1b]" />
+              </span>
+            )}
             <motion.span aria-hidden="true" initial={{ scale: 0, rotate: -90 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true, amount: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 16 }}
               className="absolute -left-16 sm:-left-24 top-0 h-12 w-12 sm:h-16 sm:w-16 grid place-items-center rounded-full bg-[#ff9e1b] text-[#16120a] text-xl sm:text-2xl font-extrabold">
               {index + 1}

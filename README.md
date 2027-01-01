@@ -31,6 +31,6 @@ npx tsc --noEmit
 npm run build
 ```
 
-## Pictures of the cleaning example
+## Pictures of the examples
 
-The living room and the kitchen are 3D scenes made for this site (`renders/`), so no stock photos are used. To make them again, from that folder: `pip install bpy numpy`, `python cloth.py` once, then for example `python sala.py clean 1760 990 34 sala.png main`.
+The living room, the kitchen and the barbershop are 3D scenes made for this site (`renders/`), so no stock photos are used. To make them again, from that folder: `pip install bpy numpy`, `python cloth.py` once, then for example `python sala.py clean 1760 990 34 sala.png main`.
