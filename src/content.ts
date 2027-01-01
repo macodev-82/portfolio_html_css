@@ -288,6 +288,20 @@ const en: Content = {
 /** Every website shown in the portfolio. Add a new one on top and it appears on the home page and on /websites/. */
 export const EXAMPLES: { name: string; url: string; pictures: string; kind: Record<Language, string>; body: Record<Language, string>; points: Record<Language, string[]> }[] = [
   {
+    name: 'Sereno',
+    url: '/demos/aire-sereno/',
+    pictures: '/assets/demos/aire-sereno',
+    kind: { es: 'Página para una empresa de aire acondicionado', en: 'Website for an air conditioning business' },
+    body: {
+      es: 'El cuarto está a 89 grados y se enfría delante de ti, con toda la página. El cliente dice qué le pasa a su aire, ve qué puede mirar él mismo y su mensaje queda escrito.',
+      en: 'The room is at 89 degrees and cools down in front of you, along with the whole page. The customer says what is wrong, sees what to check first, and the message is ready.',
+    },
+    points: {
+      es: ['Temperatura que se mueve con el dedo', 'El equipo se desarma pieza por pieza', 'Ayuda según el problema'],
+      en: ['A temperature you drag with your finger', 'The unit comes apart piece by piece', 'Help for each problem'],
+    },
+  },
+  {
     name: 'Savia',
     url: '/demos/jardineria-savia/',
     pictures: '/assets/demos/jardineria-savia',

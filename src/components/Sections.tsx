@@ -88,6 +88,9 @@ export const Project: React.FC = () => {
   );
 };
 
+/** With an odd number of websites, the newest one takes the whole row. */
+const wide = (index: number) => index === 0 && EXAMPLES.length % 2 === 1;
+
 /** Every website made so far, each one moving inside its own window. */
 export const Pages: React.FC = () => {
   const { t, language } = useLanguage();
@@ -97,10 +100,10 @@ export const Pages: React.FC = () => {
       <Reveal className="mt-5 text-lg text-soft max-w-2xl text-pretty">{t.pages.intro}</Reveal>
       <div className="mt-12 grid md:grid-cols-2 gap-6 lg:gap-8">
         {EXAMPLES.map((example, index) => (
-          <Reveal key={example.name} delay={(index % 2) * 0.12} className="h-full">
+          <Reveal key={example.name} delay={(index % 2) * 0.12} className={`h-full ${wide(index) ? 'md:col-span-2' : ''}`}>
             <a href={example.url} className="group tilt spot h-full flex flex-col rounded-2xl border border-line bg-panel p-3 hover:border-accent transition-colors">
-              <span className="page-window block rounded-lg aspect-[16/10]">
-                <img src={`${example.pictures}/page-desktop-${language}.webp`} alt="" width={1280} height={2967} loading="lazy" className="page-scroll" style={{ animationDelay: `${index * -6}s` }} />
+              <span className={`page-window block rounded-lg aspect-[16/10] ${wide(index) ? 'md:aspect-[2/1]' : ''}`}>
+                <img src={`${example.pictures}/page-desktop-${language}.webp`} alt="" width={1280} height={2967} loading="lazy" className="page-scroll" style={{ animationDelay: `${index * 1.5}s` }} />
               </span>
               <span className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 p-4 pt-6">
                 <span>

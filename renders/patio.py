@@ -160,6 +160,11 @@ else:
 def potted(x,y,h,r,src,sc,rot=(0,0,0)):
     lathe([(.0001,0),(r*.72,0),(r*.78,.02),(r,h-.03),(r,h),(r-.03,h),(r-.05,h-.06),(.0001,h-.06)],(x,y,.08),pot,rot=rot)
     if src: scatter(src,[(x,y,.08+h-.06)],[(0,0,R.uniform(0,6))],[sc])
+# ---------- outdoor air unit (only for its own pictures) ----------
+unit=cam in('unit','gauges')
+if unit:
+    from equipo import condenser,gauges
+    box((1.02,1.02,.1),(4.86,-.62,.06),stone.m,.015); condenser((4.86,-.62,.118),math.radians(-90))
 # ---------- plants ----------
 def rosette():
     vs=[];fs=[]
@@ -187,7 +192,8 @@ def agv():
     for k in range(34): t=k/34; leafshape(vs,fs,(0,0,.04+.06*t),k*2.39996,.25+1.15*t,.5-.14*t,.105,-.25,.55,9,4,peak=.42)
     o=mesh('agave',vs,fs,agave); o.modifiers.new('so','SOLIDIFY').thickness=.008; return o
 ag=agv()
-if not dirty: scatter(ag,[(4.85,-1.15,.06),(4.9,1.5,.06),(4.85,4.1,.06),(-4.95,-2.4,.06),(-4.95,1.2,.06),(-4.95,4.7,.06)],[(0,0,i) for i in range(6)],[1,1.1,.95,.85,.95,.9])
+if unit: scatter(ag,[(4.85,1.5,.06),(4.85,4.1,.06),(4.9,-2.2,.06)],[(0,0,i) for i in range(3)],[1.1,.95,.9])
+elif not dirty: scatter(ag,[(4.85,-1.15,.06),(4.9,1.5,.06),(4.85,4.1,.06),(-4.95,-2.4,.06),(-4.95,1.2,.06),(-4.95,4.7,.06)],[(0,0,i) for i in range(6)],[1,1.1,.95,.85,.95,.9])
 else: scatter(ag,[(4.85,1.5,.06),(-4.95,1.2,.06)],[(.2,0,1),(0,.2,2)],[.8,.7])
 def strel(n,hh):
     vs=[];fs=[]
@@ -201,7 +207,7 @@ def strel(n,hh):
         leafshape(vs,fs,tip,a,R.uniform(.55,1.15),hh*R.uniform(.42,.55),hh*.25,1.1 if not dirty else 2.1,.35,14,6,peak=.45)
     return mesh('strel',vs,fs,trop)
 sts=[strel(15,1.25),strel(17,1.5),strel(13,1.1)]
-P=[(5.25,-3.1,.05),(5.3,.2,.05),(5.3,2.9,.05),(5.25,5.3,.05),(-4.95,6.9,.05),(-4.95,-4.3,.05)]; spread(sts,P,[(0,0,i*1.7) for i in range(6)],[1,1.1,1,1.25,1.3,.9])
+P=[(5.25,-3.1,.05),(5.3,.2 if not unit else .75,.05),(5.3,2.9,.05),(5.25,5.3,.05),(-4.95,6.9,.05),(-4.95,-4.3,.05)]; spread(sts,P,[(0,0,i*1.7) for i in range(6)],[1,1.1,1,1.25,1.3,.9])
 potted(2.35,6.5,.46,.25,sts[0] if not dirty else None,.8,(0,0,0) if not dirty else (0,1.5,.5)); potted(-3.0,8.25,.52,.28,sts[1],.85)
 # bougainvillea over the wall
 def bract():
@@ -300,6 +306,7 @@ else:
     l=sun((0,0,0),4.9 if not dirty else .9,.7 if not dirty else 12,'#ffe2b4' if not dirty else '#e9e6da'); l.rotation_euler=(Vector((0,0,0))-Vector((-.62,-.42,.72) if cam!='hedge' else (.75,-.35,.62))).to_track_quat('-Z','Y').to_euler()
 if cam=='main': camera((-.45,-6.6,1.72),(-.45,6,1.72),24,shift=(.0,-.02))
 elif cam=='path': camera((1.15,-4.6,1.5),(4.75,3.4,.78),30)
+elif cam=='unit': camera((2.55,-2.35,1.3),(4.75,-.5,.66),36,8,(4.5,-.7,.6))
 elif cam=='edge': camera((2.2,-2.9,.42),(3.3,1.6,.12),42,3.2,(2.95,-1.2,.05))
 elif cam=='hedge': camera((-2.9,-2.2,1.45),(-5.5,1.5,1.0),38,4,(-5.1,.6,1))
 elif cam=='palm': camera((-2.6,-.2,1.0),(-4.55,3.2,4.2),27)

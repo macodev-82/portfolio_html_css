@@ -7,7 +7,7 @@ Personal page of **Marcos Alvarez (Maahcodev)**, for two visitors: service busin
 ## What is inside
 
 - The home page (`src/`): FlowPilot, services, how the work goes, about, contact form and a printable résumé
-- The page for businesses (`src/Websites.tsx`, opens at `/websites/`) and the example websites: cleaning (`public/demos/limpieza-marea/`) and gardening (`public/demos/jardineria-savia/`)
+- The page for businesses (`src/Websites.tsx`, opens at `/websites/`) and the example websites: cleaning (`public/demos/limpieza-marea/`), gardening (`public/demos/jardineria-savia/`) and air conditioning (`public/demos/aire-sereno/`)
 - Spanish and English, light and dark colors, phone to desktop
 - Movement with a pause button; it also respects the device's "reduce motion" setting
 
@@ -33,4 +33,4 @@ npm run build
 
 ## Pictures of the examples
 
-The living room, the kitchen, the barbershop and the yard are 3D scenes made for this site (`renders/`), so no stock photos are used. To make them again, from that folder: `pip install bpy numpy`, `python cloth.py` once, then for example `python sala.py clean 1760 990 34 sala.png main`.
+The living room, the kitchen, the barbershop, the yard, the bedroom and the air unit are 3D scenes made for this site (`renders/`), so no stock photos are used. To make them again, from that folder: `pip install bpy numpy`, `python cloth.py` once, then for example `python sala.py clean 1760 990 34 sala.png main`.

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sereno, aire acondicionado en Miami (página de ejemplo de Maahcodev)</title>
+<meta name="description" content="Página de ejemplo para una empresa de aire acondicionado en Miami, hecha por Maahcodev. El negocio y el teléfono son inventados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12303f">
+<meta property="og:title" content="Sereno, aire acondicionado en Miami">
+<meta property="og:description" content="Página de ejemplo hecha por Maahcodev para un negocio de aire acondicionado.">
+<meta property="og:image" content="https://www.maahcodev.dev/assets/demos/aire-sereno/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2312303f'/%3E%3Cpath d='M20 6a10.5 10.5 0 1 0 6 15A9 9 0 0 1 20 6z' fill='%23a9d3e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..8&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/demos/aire-sereno/cuarto-calor.webp">
+<link rel="preload" as="image" href="/assets/demos/aire-sereno/cuarto-fresco.webp">
+<style>
+:root {
+  /* --k is the temperature of the page: 0 is a hot afternoon, 1 is a cool room */
+  --k: 1; --cool: calc(var(--k) * 100%);
+  --page: color-mix(in oklab, #b3c6d1 var(--cool), #d6a27c); --panel: color-mix(in oklab, #c5d4dc var(--cool), #e0b797); --line: color-mix(in oklab, #8aa3b1 var(--cool), #a9744f);
+  --deep: color-mix(in oklab, #12303f var(--cool), #43210f); --deep-line: color-mix(in oklab, #355666 var(--cool), #74452b); --ink: color-mix(in oklab, #0f2530 var(--cool), #2b140a); --soft: color-mix(in oklab, #304c5a var(--cool), #57331f);
+  --light: #eaf1f4; --pale: color-mix(in oklab, #b5cbd6 var(--cool), #e3c3ae); --ember: #b23a10; --ice: #a9d3e6;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--page); }
+body { background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, .name, .big { font-stretch: 122%; font-weight: 650; line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.3vw, 3.7rem); }
+h3 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); letter-spacing: -.02em; line-height: 1.12; }
+img { display: block; max-width: 100%; }
+p, li { text-wrap: pretty; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.wrap { width: min(1320px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 54px; padding: 0 1.6rem; border: 0; border-radius: 5px; background: linear-gradient(90deg, #8f2c0a, #8f2c0a) 0 0 / 0 100% no-repeat var(--ember); color: #fff; font-weight: 700; text-decoration: none; transition: background-size .5s var(--ease), box-shadow .3s, transform .2s; }
+.btn:hover { background-size: 100% 100%; }
+.btn:active { transform: translateY(2px); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.calm { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn.calm:hover { box-shadow: inset 0 0 0 3px currentColor; }
+
+.note { background: var(--deep); color: var(--pale); text-align: center; font-size: .9375rem; line-height: 1.45; padding: 9px 20px; position: relative; z-index: 6; }
+.note a { color: #fff; font-weight: 700; text-underline-offset: 4px; }
+
+/* ---------- Header ---------- */
+.bar { position: sticky; top: 0; z-index: 5; height: 76px; }
+.bar::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--page); box-shadow: 0 1px 0 var(--line); }
+.bar > .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.name { display: inline-flex; align-items: center; min-height: 48px; gap: 10px; font-size: 1.55rem; text-decoration: none; }
+.name svg { width: 30px; height: 30px; transition: transform 1s var(--ease); }
+.name:hover svg { transform: rotate(-40deg); }
+.bar nav { display: flex; gap: 30px; }
+.bar > .wrap nav a { text-decoration: none; font-weight: 600; padding: 12px 0; box-shadow: inset 0 0 0 currentColor; background: linear-gradient(currentColor, currentColor) 100% calc(100% - 9px) / 0 2px no-repeat; transition: background-size .4s var(--ease); }
+.bar > .wrap nav a:hover { background-size: 100% 2px; background-position-x: 0; }
+.side { display: flex; align-items: center; gap: 12px; }
+.lang { display: flex; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--ink); overflow: hidden; }
+.lang button { width: 46px; height: 44px; border: 0; background: none; font-weight: 700; font-size: .9375rem; transition: background-color .3s, color .3s; }
+.lang button[aria-pressed=true] { background: var(--ink); color: var(--light); }
+.bar .side .btn { min-height: 46px; padding: 0 1.2rem; }
+.burger { display: none; position: relative; width: 48px; height: 46px; flex: none; border: 0; border-radius: 5px; background: var(--ink); }
+.burger i { position: absolute; left: 14px; width: 20px; height: 2.4px; background: var(--light); transition: transform .45s var(--ease), opacity .25s; }
+.burger i:nth-child(1) { top: 16px; } .burger i:nth-child(2) { top: 22px; } .burger i:nth-child(3) { top: 28px; }
+.burger[aria-expanded=true] i:nth-child(1) { transform: translateY(6px) rotate(45deg); } .burger[aria-expanded=true] i:nth-child(2) { opacity: 0; } .burger[aria-expanded=true] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.drop { position: absolute; z-index: 1; top: 100%; left: 0; right: 0; max-height: calc(100svh - 76px); overflow-y: auto; background: var(--panel); box-shadow: 0 30px 50px -20px rgb(8 20 28 / .55); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .5s var(--ease), visibility 0s .5s; }
+.drop .wrap { padding: 6px 0 26px; }
+.drop nav { display: block; }
+.drop nav a { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 1.45rem; font-weight: 650; font-stretch: 118%; letter-spacing: -.02em; line-height: 1.25; text-decoration: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.drop .acts { margin-top: 22px; }
+.drop .acts .btn { flex: 1; padding: 0 .8rem; white-space: nowrap; }
+.veil { position: fixed; z-index: -2; inset: 0; background: rgb(8 20 28 / .6); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+@media (max-width: 960px) {
+  .bar > .wrap nav { display: none; }
+  .burger { display: block; }
+  .open .drop { clip-path: inset(0 0 -60px 0); visibility: visible; transition: clip-path .5s var(--ease); }
+  .open .veil { opacity: 1; visibility: visible; transition: opacity .4s; }
+}
+@media (max-width: 560px) { .bar .side .btn { display: none; } }
+@media (max-width: 350px) { .name { font-size: 1.3rem; } .name svg { width: 25px; } .side { gap: 8px; } .lang button { width: 40px; } }
+@media (max-width: 960px) and (max-height: 480px) { .drop nav a { padding: 8px 0; font-size: 1.15rem; } .drop .acts { margin-top: 14px; } .drop .acts .btn { min-height: 46px; } .drop .wrap { padding-bottom: 14px; } }
+
+/* ---------- Top: the title is the thermostat ---------- */
+.top { display: flex; flex-direction: column; min-height: min(calc(100svh - 117px), 1080px); }
+.say { display: grid; grid-template-columns: auto minmax(0, 27rem); align-items: end; justify-content: space-between; gap: 20px 60px; padding-block: clamp(26px, 4.4vh, 52px) clamp(20px, 3.2vh, 36px); }
+h1 { font-size: clamp(2.7rem, 6vw, 6.4rem); line-height: .98; letter-spacing: -.045em; white-space: nowrap; }
+h1 > span { display: block; }
+h1 .out { color: var(--soft); opacity: .8; }
+h1 i { font-style: normal; font-variant-numeric: tabular-nums; }
+.js h1 > span { animation: rise 1s var(--ease) both; } .js h1 .in-now { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.say p { font-size: 1.15rem; line-height: 1.5; color: var(--soft); margin-bottom: 20px; }
+.js .say > div { animation: rise 1s .28s var(--ease) both; }
+/* the ruler */
+.dial { position: relative; height: 66px; margin-bottom: 0; touch-action: pan-y; user-select: none; }
+.dial .ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 13px; background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px calc((100% - 1.5px) / 48)); opacity: .55; }
+.dial .nums { position: absolute; left: 0; right: 0; bottom: 19px; height: 1.4em; font-size: .9375rem; font-weight: 600; line-height: 1.4; color: var(--soft); font-variant-numeric: tabular-nums; }
+.dial .nums span { position: absolute; transform: translateX(-50%); transition: opacity .25s; } .dial .nums .near { opacity: 0; } .dial .nums span:first-child { transform: none; } .dial .nums span:last-child { transform: translateX(-100%); }
+.dial .hand { position: absolute; z-index: 1; bottom: 0; left: calc(39px + (100% - 78px) * var(--at)); width: 78px; height: 48px; margin-left: -39px; display: grid; place-items: center; border-radius: 5px 5px 0 0; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; pointer-events: none; transition: height .3s var(--ease); }
+.dial .hand::before, .dial .hand::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; border: solid var(--ice); border-width: 2px 0 0 2px; }
+.dial .hand::before { left: 9px; transform: translateY(-50%) rotate(-45deg); } .dial .hand::after { right: 9px; transform: translateY(-50%) rotate(135deg); }
+.dial:hover .hand { height: 54px; }
+.dial input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.dial:focus-within .hand { outline: 3px solid var(--ember); outline-offset: 2px; }
+.room { position: relative; flex: 1; min-height: 300px; overflow: hidden; background: #6c8291; isolation: isolate; }
+.room img, .room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.room img { object-fit: cover; object-position: 62% 42%; }
+.room canvas { filter: blur(3px); }
+.room .hot { opacity: calc(1 - var(--k)); }
+@media (max-width: 960px) {
+  .top { min-height: min(calc(100svh - 117px), 980px); }
+  .say { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 24px 14px; }
+  h1 { font-size: clamp(2.35rem, 11vw, 5.4rem); }
+  .say p { font-size: 1.0625rem; margin-bottom: 16px; max-width: 36em; }
+  .room { min-height: 270px; } .room img { object-position: 74% 42%; }
+}
+@media (max-width: 560px) { .say .acts { flex-wrap: nowrap; } .say .acts .btn { flex: 1 1 auto; min-height: 50px; padding: 0 .9rem; white-space: nowrap; } .dial .nums .half { display: none; } }
+@media (max-width: 340px) { .say .acts { flex-wrap: wrap; } }
+@media (max-width: 960px) and (max-height: 480px) { .say { grid-template-columns: auto minmax(0, 1fr); gap: 30px; } h1 { font-size: 2.5rem; } .say p { font-size: 1rem; } }
+
+/* ---------- Things come in when they are seen ---------- */
+.js .in { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * .09s); }
+.js .in.seen { opacity: 1; transform: none; }
+section { padding-block: clamp(72px, 9.5vw, 132px); }
+.lead { margin-top: 16px; max-width: 34em; font-size: 1.2rem; line-height: 1.5; color: var(--soft); }
+
+/* ---------- What is wrong with it ---------- */
+.help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); margin-top: 46px; border-radius: 8px; overflow: hidden; background: var(--panel); }
+.signs { display: flex; flex-direction: column; }
+.signs button { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 12px 28px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: 1.3rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.2; transition: padding .5s var(--ease), color .3s; isolation: isolate; }
+.signs button:last-child { border-bottom: 0; }
+.signs button::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--deep); transform: scaleX(0); transform-origin: right; transition: transform .55s var(--ease); }
+.signs button svg { width: 22px; flex: none; opacity: 0; transform: translateX(-14px); transition: opacity .3s, transform .5s var(--ease); }
+.signs button:hover { padding-left: 36px; }
+.signs button[aria-selected=true] { color: #fff; padding-left: 36px; }
+.signs button[aria-selected=true]::before { transform: none; }
+.signs button[aria-selected=true] svg { opacity: 1; transform: none; }
+.answer { background: var(--deep); color: var(--light); padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; }
+.answer .new { animation: rise .6s var(--ease); }
+.answer p.may { margin-top: 12px; font-size: 1.15rem; color: var(--pale); }
+.answer h4 { margin-top: 26px; font-size: 1.0625rem; font-weight: 700; }
+.answer .checks { list-style: none; padding: 0; margin-top: 8px; min-height: 11.4rem; }
+.answer .checks li { position: relative; padding: 11px 0 11px 32px; border-bottom: 1px solid var(--deep-line); }
+.answer .checks li::before { content: ''; position: absolute; left: 3px; top: 17px; width: 13px; height: 7px; border: solid var(--ice); border-width: 0 0 2.4px 2.4px; transform: rotate(-45deg); }
+fieldset { border: 0; padding: 0; min-width: 0; margin-top: 24px; }
+legend { padding: 0 0 10px; font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick label { position: relative; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: flex; align-items: center; min-height: 46px; padding: 0 17px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--pale); font-weight: 600; transition: background-color .3s, color .3s, box-shadow .3s; }
+.pick label:hover span { background: var(--deep-line); }
+.pick input:checked + span { background: var(--ice); color: #0f2530; box-shadow: none; }
+.pick input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.bubble { margin: 26px 0 14px; padding: 18px 20px; border-radius: 12px 12px 3px 12px; background: #d5e6d3; color: #10291f; font-size: 1.1rem; line-height: 1.45; }
+.bubble mark { background: none; color: inherit; font-weight: 700; }
+.bubble .new { display: inline-block; }
+.answer .btn { width: 100%; padding: 0 .8rem; white-space: nowrap; }
+.answer :focus-visible { outline-color: #fff; }
+@media (max-width: 1100px) { .two { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .help { grid-template-columns: minmax(0, 1fr); }
+  .signs { display: grid; grid-template-columns: 1fr 1fr; }
+  .signs button, .signs button:hover, .signs button[aria-selected=true] { padding: 12px 16px; min-height: 66px; font-size: 1.0938rem; border-bottom: 1px solid var(--line); } .signs button:nth-child(odd) { border-right: 1px solid var(--line); } .signs button:nth-last-child(-n+2) { border-bottom: 0; } .signs button svg { display: none; }
+  .answer .checks { min-height: 0; }
+}
+
+/* ---------- Inside the unit: it comes apart while you scroll ---------- */
+.inside { background: var(--deep); color: var(--light); padding-bottom: 0; overflow: clip; }
+.inside .lead { color: var(--pale); }
+.parts { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 90px); }
+.stage { position: sticky; top: 76px; height: calc(100svh - 76px); display: grid; place-items: center; }
+.stage canvas { width: min(100%, calc(100svh - 120px)); aspect-ratio: 1; -webkit-mask-image: linear-gradient(transparent, #000 13%); mask-image: linear-gradient(transparent, #000 13%); }
+.part { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; transition: opacity .5s; }
+.js .part:not(.now) { opacity: .3; }
+.part p { margin-top: 14px; font-size: 1.2rem; color: var(--pale); max-width: 27em; }
+.part h3 { font-size: clamp(1.9rem, 3.2vw, 2.9rem); }
+.meter { display: flex; gap: 6px; margin-bottom: 22px; }
+.meter i { width: 34px; height: 4px; background: var(--deep-line); } .meter i.on { background: var(--ice); }
+@media (max-width: 860px) {
+  .parts { display: block; }
+  .stage { z-index: 1; height: 44svh; margin-inline: -20px; background: var(--deep); box-shadow: 0 24px 24px -8px var(--deep); }
+  .stage canvas { width: min(92vw, 43svh); }
+  .part { min-height: 52svh; justify-content: flex-start; padding-top: 8svh; } .part:last-child { min-height: 48svh; }
+  .part p { font-size: 1.1rem; }
+}
+@media (max-width: 960px) and (max-height: 480px) { .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .stage { height: calc(100svh - 76px); margin: 0; box-shadow: none; } .stage canvas { width: min(100%, calc(100svh - 84px)); } .part, .part:last-child { min-height: 100svh; justify-content: center; padding-top: 60px; } .part h3 { font-size: 1.5rem; } .part p { font-size: 1rem; margin-top: 8px; } .meter { margin-bottom: 12px; } }
+
+/* ---------- Services ---------- */
+.jobs { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: auto auto; gap: 48px clamp(24px, 3.4vw, 52px); margin-top: 50px; }
+.jobs article:first-child { grid-row: 1 / 3; display: flex; flex-direction: column; }
+.jobs figure { overflow: hidden; border-radius: 8px; background: var(--line); aspect-ratio: 16/10; }
+.jobs article:first-child figure { flex: 1; aspect-ratio: auto; min-height: 320px; }
+.jobs img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.jobs article:hover img { transform: scale(1.05); }
+.jobs h3 { margin-top: 20px; }
+.jobs p { margin-top: 8px; color: var(--soft); max-width: 34em; }
+@media (max-width: 860px) { .jobs { grid-template-columns: minmax(0, 1fr); gap: 42px; } .jobs article:first-child figure { aspect-ratio: 4/3; flex: none; min-height: 0; } }
+
+/* ---------- The filter ---------- */
+.proof { background: var(--panel); }
+.pair { display: flex; gap: 12px; height: clamp(320px, 43vw, 600px); margin-top: 46px; }
+.pair button { position: relative; flex: 1 1 0; min-width: 0; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #6b5138; transition: flex-grow 1s var(--ease); }
+.pair button[aria-pressed=true] { flex-grow: 2.5; }
+.pair img { position: absolute; top: 50%; left: 50%; width: max(100%, clamp(320px, 43vw, 600px)); height: 100%; max-width: none; object-fit: cover; transform: translate(-50%, -50%); }
+.pair-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+.pair-text p { padding-left: 16px; border-left: 3px solid var(--line); transition: border-color .4s, opacity .4s; opacity: .72; } .pair-text .on { border-color: var(--ember); opacity: 1; }
+.pair-text strong { display: block; font-size: 1.2rem; }
+.fact { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); font-size: 1.2rem; max-width: 42em; }
+.small { margin-top: 12px; font-size: .9375rem; color: var(--soft); }
+@media (max-width: 560px) { .pair-text { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pair { height: 300px; } }
+
+/* ---------- Questions ---------- */
+.faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(30px, 6vw, 96px); }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; cursor: pointer; list-style: none; font-size: 1.28rem; font-weight: 650; font-stretch: 112%; letter-spacing: -.015em; line-height: 1.25; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 5px; border: solid currentColor; border-width: 0 2.6px 2.6px 0; transform: translateY(-3px) rotate(45deg); transition: transform .5s var(--ease); }
+details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+details p { padding: 0 44px 26px 0; color: var(--soft); max-width: 38em; }
+details[open] p { animation: rise .6s var(--ease); }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } summary { font-size: 1.16rem; } }
+
+/* ---------- End ---------- */
+.end { background: var(--deep); color: var(--light); }
+.end .big { font-size: clamp(2rem, 11.6vw, 11.2rem); letter-spacing: -.055em; line-height: .92; white-space: nowrap; }
+.end .big i { font-style: normal; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ice) var(--cool), #ff9a5c); }
+.end .foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 26px 60px; margin-top: 30px; }
+.end p { font-size: 1.2rem; color: var(--pale); max-width: 30em; }
+footer { background: var(--deep); color: var(--pale); padding: 0 0 30px; font-size: .9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding-top: 24px; border-top: 1px solid var(--deep-line); }
+
+/* Buttons that stay close on phones */
+.stay { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; display: none; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--page); box-shadow: 0 -1px 0 var(--line); transform: translateY(110%); visibility: hidden; transition: transform .6s var(--ease), visibility 0s .6s; }
+.stay .btn { min-height: 50px; flex: 1; padding: 0 1rem; }
+.stay.on { transform: none; visibility: visible; transition: transform .6s var(--ease); }
+@media (max-width: 760px) { .stay { display: flex; } footer { padding-bottom: 96px; } }
+
+/* The demo never calls an invented number: it says what would happen instead */
+.toast { position: fixed; z-index: 9; left: 50%; bottom: 30px; width: min(460px, 100% - 32px); padding: 18px 22px; border-radius: 8px; background: #0f2530; color: #fff; box-shadow: 0 26px 60px rgb(0 0 0 / .45), inset 0 0 0 1.5px var(--ice); transform: translate(-50%, 180%); visibility: hidden; transition: transform .7s var(--ease), visibility 0s .7s; font-weight: 600; line-height: 1.4; }
+.toast.on { transform: translate(-50%, 0); visibility: visible; transition: transform .7s var(--ease); }
+@media (max-width: 760px) { .toast { bottom: 86px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .in { opacity: 1; transform: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<p class="note"><span data-en="Example page. The business and its phone number are invented.">Página de ejemplo. El negocio y el teléfono son inventados.</span> <a href="/websites/#contact" data-en="I want one for my business">Quiero una para mi negocio</a></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#inicio" aria-label="Sereno"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M19 2.500A13 13 0 1 0 27.8 19.2 11.2 11.2 0 0 1 19 2.500z" fill="currentColor"/><circle cx="22.8" cy="9.8" r="3" fill="#b23a10"/></svg>Sereno</a>
+    <nav><a href="#problema" data-en="What is wrong">Qué le pasa</a><a href="#dentro" data-en="Inside">Por dentro</a><a href="#servicios" data-en="Services">Servicios</a><a href="#filtro" data-en="The filter">El filtro</a></nav>
+    <div class="side">
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-label="Español">ES</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
+      <a class="btn" href="#problema" data-en="Ask for a visit">Pedir visita</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drop" aria-label="Menú" data-en-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="drop" id="drop">
+    <div class="wrap">
+      <nav aria-label="Menú" data-en-label="Menu"><a href="#problema" data-en="What is wrong">Qué le pasa</a><a href="#dentro" data-en="Inside">Por dentro</a><a href="#servicios" data-en="Services">Servicios</a><a href="#filtro" data-en="The filter">El filtro</a><a href="#preguntas" data-en="Questions">Preguntas</a></nav>
+      <div class="acts"><a class="btn" href="#problema" data-en="Ask for a visit">Pedir visita</a><a class="btn calm" href="tel:+13055550171" data-demo="call" data-en="Call">Llamar</a></div>
+    </div>
+  </div>
+  <div class="veil" id="veil"></div>
+</header>
+
+<main>
+<div class="top" id="inicio">
+  <div class="wrap say">
+    <h1><span class="out"><span data-en="Outside">Afuera</span>, 95°.</span><span class="in-now"><span data-en="Inside">Adentro</span>, <i data-temp>74°</i>.</span></h1>
+    <div>
+      <p data-en="Air conditioning in Miami: repair, maintenance and new units for homes and businesses.">Aire acondicionado en Miami: reparación, mantenimiento y equipos nuevos para casas y negocios.</p>
+      <div class="acts"><a class="btn" href="#problema" data-en="Ask for a visit">Pedir visita</a><a class="btn calm" href="tel:+13055550171" data-demo="call">(305) 555-0171</a></div>
+    </div>
+  </div>
+  <div class="wrap dial" id="dial">
+    <div class="nums" aria-hidden="true"></div><div class="ticks" aria-hidden="true"></div>
+    <div class="hand" aria-hidden="true" data-temp>74°</div>
+    <input type="range" min="68" max="92" step="0.5" value="74" id="temp" aria-label="Cambiar la temperatura del cuarto" data-en-label="Change the temperature of the room">
+  </div>
+  <div class="room" id="room">
+    <img class="fresh" src="/assets/demos/aire-sereno/cuarto-fresco.webp" alt="Un cuarto con la cama tendida, un ventanal al patio y un aire de pared" data-en-alt="A bedroom with a made bed, a large window to the yard and a wall unit" width="2000" height="1000">
+    <img class="hot" src="/assets/demos/aire-sereno/cuarto-calor.webp" alt="" width="2000" height="1000">
+    <canvas id="air" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <h2 class="in" data-en="What is wrong with your air?">¿Qué le pasa a tu aire?</h2>
+    <p class="lead in" style="--i:1" data-en="Choose what you notice. Sometimes you can solve it yourself. If not, your message is ready.">Escoge lo que notas. A veces lo resuelves tú mismo. Si no, tu mensaje ya queda escrito.</p>
+    <div class="help in" style="--i:2">
+      <div class="signs" id="signs" role="tablist" aria-label="Problemas" data-en-label="Problems"></div>
+      <div class="answer" id="answer" role="tabpanel">
+        <div id="advice"></div>
+        <form id="form">
+          <div class="two">
+            <fieldset><legend data-en="Where is it?">¿Dónde es?</legend><div class="pick" id="where"></div></fieldset>
+            <fieldset><legend data-en="When?">¿Para cuándo?</legend><div class="pick" id="when"></div></fieldset>
+          </div>
+          <p class="bubble" id="bubble" aria-live="polite"></p>
+          <button class="btn" type="button" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.4 8.4 0 0 1-12.3 7.400L3 21l2.1-5.700A8.4 8.4 0 1 1 21 11.500z"/></svg><span data-en="Send by WhatsApp">Enviar por WhatsApp</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="dentro">
+  <div class="wrap">
+    <h2 class="in" data-en="What we check inside">Lo que revisamos por dentro</h2>
+    <p class="lead in" style="--i:1" data-en="This is the unit outside your home. Scroll down and it comes apart.">Este es el equipo que está afuera de tu casa. Baja y se desarma.</p>
+    <div class="parts" id="parts">
+      <div class="stage"><canvas id="unit" width="900" height="900" role="img" aria-label="El equipo de afuera, desarmándose pieza por pieza" data-en-label="The outdoor unit coming apart piece by piece"></canvas></div>
+      <div>
+        <article class="part now"><div class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><h3 data-en="The fan">El ventilador</h3><p data-en="It pushes the heat of your home out. We clean the blades and check that it spins without shaking.">Saca el calor de tu casa. Limpiamos las aspas y vemos que gire sin vibrar.</p></article>
+        <article class="part"><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div><h3 data-en="The coil">El serpentín</h3><p data-en="Those thin plates let the heat go. When they are full of dirt, the unit works harder and cools less. We wash them.">Esas láminas finas sueltan el calor. Llenas de tierra, el equipo trabaja más y enfría menos. Las lavamos.</p></article>
+        <article class="part"><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h3 data-en="The compressor and the gas">El compresor y el gas</h3><p data-en="We measure the pressure. If gas is missing, we look for the leak before refilling.">Medimos la presión. Si falta gas, buscamos la fuga antes de recargar.</p></article>
+        <article class="part"><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h3 data-en="The electrical part">La parte eléctrica</h3><p data-en="We test the capacitor, the wires and the contacts before they leave you without air.">Probamos el capacitor, los cables y los contactos antes de que te dejen sin aire.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2 class="in" data-en="Repair it, look after it or change it">Arreglarlo, cuidarlo o cambiarlo</h2>
+    <div class="jobs">
+      <article class="in"><figure><img src="/assets/demos/aire-sereno/instalar.webp" alt="Equipo de aire nuevo en el patio, sobre una base de cemento" data-en-alt="New air unit in the yard, on a concrete base" loading="lazy" width="1200" height="900"></figure><h3 data-en="New unit">Equipo nuevo</h3><p data-en="We measure your home before recommending a size. Too small never cools enough, and too big leaves the air damp.">Medimos tu casa antes de recomendar un tamaño. Uno muy chico no da abasto, y uno muy grande deja el aire húmedo.</p></article>
+      <article class="in" style="--i:1"><figure><img src="/assets/demos/aire-sereno/reparar.webp" alt="Relojes de presión conectados al equipo" data-en-alt="Pressure gauges connected to the unit" loading="lazy" width="1200" height="900"></figure><h3 data-en="Repair">Reparación</h3><p data-en="We find the cause and give you the price before touching anything.">Buscamos la causa y te damos el precio antes de tocar nada.</p></article>
+      <article class="in" style="--i:2"><figure><img src="/assets/demos/aire-sereno/mantener.webp" alt="Aire de pared limpio y encendido" data-en-alt="Clean wall unit, turned on" loading="lazy" width="1200" height="900"></figure><h3 data-en="Maintenance">Mantenimiento</h3><p data-en="Filter, drain, coil and electrical part, checked before the strong heat.">Filtro, desagüe, serpentín y parte eléctrica, revisados antes del calor fuerte.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="filtro">
+  <div class="wrap">
+    <h2 class="in" data-en="Is your filter like this?">¿Tu filtro está así?</h2>
+    <p class="lead in" style="--i:1" data-en="Touch each picture to see it up close.">Toca cada foto para verla de cerca.</p>
+    <div class="pair in" id="pair" style="--i:2">
+      <button type="button" aria-pressed="true"><img src="/assets/demos/aire-sereno/filtro-sucio.webp" alt="Filtro gris, lleno de polvo" data-en-alt="Grey filter, full of dust" loading="lazy" width="900" height="900"></button>
+      <button type="button" aria-pressed="false"><img src="/assets/demos/aire-sereno/filtro-limpio.webp" alt="Filtro nuevo, blanco" data-en-alt="New white filter" loading="lazy" width="900" height="900"></button>
+    </div>
+    <div class="pair-text" id="pair-text"><p class="on"><strong data-en="Full of dust">Lleno de polvo</strong><span data-en="The air can hardly get through and the unit works harder.">El aire casi no pasa y el equipo trabaja más.</span></p><p><strong data-en="New">Nuevo</strong><span data-en="The air flows and the cold reaches every room.">El aire corre y el frío llega a todos los cuartos.</span></p></div>
+    <p class="fact in"><span data-en="Changing or cleaning the filter often can lower what your air uses by 5 to 15 percent, according to the">Cambiar o limpiar el filtro a menudo puede bajar lo que gasta tu aire entre un 5 y un 15 por ciento, según el</span> <a href="https://www.energy.gov/sites/prod/files/HomeCooling101-final.pdf" target="_blank" rel="noopener" data-en="U.S. Department of Energy">Departamento de Energía de Estados Unidos</a>.</p>
+    <p class="small" data-en="Images made on a computer for this example. Your page shows photos of your own work.">Imágenes hechas en computadora para este ejemplo. En tu página van las fotos de tu trabajo.</p>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap faq">
+    <h2 class="in" data-en="What people ask us">Lo que nos preguntan</h2>
+    <div class="in" style="--i:1">
+      <details open><summary data-en="How do I know the price?">¿Cómo sé el precio?</summary><p data-en="We check the unit, tell you what it has and give you the price in writing. You decide.">Revisamos el equipo, te decimos qué tiene y te damos el precio por escrito. Tú decides.</p></details>
+      <details><summary data-en="How often does it need maintenance?">¿Cada cuánto necesita mantenimiento?</summary><p data-en="At least once a year, and the filter more often. In Miami the air runs almost all year, so it gets dirty sooner.">Por lo menos una vez al año, y el filtro más seguido. En Miami el aire trabaja casi todo el año y se ensucia antes.</p></details>
+      <details><summary data-en="Repair it or buy a new one?">¿Lo arreglo o compro uno nuevo?</summary><p data-en="It depends on its age and on what broke. We give you both prices so you can compare.">Depende de los años que tenga y de lo que se dañó. Te damos los dos precios para que compares.</p></details>
+      <details><summary data-en="Do you have a license?">¿Tienen licencia?</summary><p data-en="In Florida, air conditioning contractors need a license. Your number goes here, so customers can look it up.">En Florida, los contratistas de aire necesitan licencia. Aquí va tu número, para que el cliente pueda comprobarlo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="big in"><span data-en="Sleep at">Duerme a</span> <i data-temp>74°</i></h2>
+    <div class="foot in" style="--i:1"><p data-en="Tell us what you notice and when we can come.">Dinos qué notas y cuándo podemos ir.</p><div class="acts"><a class="btn" href="#problema" data-en="Ask for a visit">Pedir visita</a><a class="btn calm" href="tel:+13055550171" data-demo="call">(305) 555-0171</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-en="Sereno, air conditioning in Miami, Florida. License: your number goes here">Sereno, aire acondicionado en Miami, Florida. Licencia: aquí va tu número</span><span data-en="Invented business. Example page by Maahcodev.">Negocio inventado. Página de ejemplo de Maahcodev.</span></div></footer>
+
+<div class="stay" id="stay"><a class="btn" href="#problema" data-en="Ask for a visit">Pedir visita</a><a class="btn calm" href="tel:+13055550171" data-demo="call" data-en="Call">Llamar</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+  /* what you notice, how it goes in the message, what it can be, what to look at first */
+  const SIGNS = {
+    es: [
+      ['No enfría', 'no enfría', 'Puede ser un filtro tapado, el serpentín sucio o poco gas.', ['Pon el termostato en “cool” y unos grados más bajo.', 'Mira el filtro. Si está gris, cámbialo.', 'Quita lo que tape el equipo de afuera.']],
+      ['Gotea agua', 'gotea agua', 'Casi siempre es el desagüe tapado.', ['Apaga el aire para que no siga botando agua.', 'Seca el piso y pon un recipiente debajo.', 'No abras el equipo.']],
+      ['Hace ruido', 'hace mucho ruido', 'Puede ser una pieza suelta, hojas adentro o un motor gastado.', ['Apágalo si suena a metal.', 'Mira si hay hojas o ramas afuera, sin meter la mano.', 'Graba el ruido y mándanos el video.']],
+      ['Huele mal', 'huele mal', 'Puede ser humedad en el equipo o polvo en el filtro.', ['Si huele a quemado, apaga el aire y también su breaker.', 'Si ves humo, sal y llama al 911.', 'Si huele a humedad, cambia el filtro.']],
+      ['No prende', 'no prende', 'Puede ser el termostato, el breaker o una pieza eléctrica.', ['Cambia las pilas del termostato, si usa.', 'Mira el breaker y súbelo una sola vez.', 'Si se vuelve a caer, déjalo abajo y llámanos.']],
+      ['Gasta mucho', 'gasta mucha luz', 'Puede ser un equipo sucio, fugas en los ductos o un aire muy viejo.', ['Cambia el filtro.', 'Compara tu factura con la del mismo mes del año pasado.', 'Dinos cuántos años tiene el equipo.']],
+    ],
+    en: [
+      ['It does not cool', 'does not cool', 'It can be a clogged filter, a dirty coil or low gas.', ['Set the thermostat to “cool” and a few degrees lower.', 'Look at the filter. If it is grey, change it.', 'Remove anything covering the outdoor unit.']],
+      ['It drips water', 'drips water', 'It is almost always a clogged drain.', ['Turn the air off so it stops leaking.', 'Dry the floor and put a container underneath.', 'Do not open the unit.']],
+      ['It is noisy', 'is very noisy', 'It can be a loose part, leaves inside or a worn motor.', ['Turn it off if it sounds like metal.', 'Look for leaves or branches outside, without reaching in.', 'Record the noise and send us the video.']],
+      ['It smells bad', 'smells bad', 'It can be damp in the unit or dust in the filter.', ['If it smells burnt, turn off the air and its breaker too.', 'If you see smoke, get out and call 911.', 'If it smells damp, change the filter.']],
+      ['It does not start', 'does not start', 'It can be the thermostat, the breaker or an electrical part.', ['Change the thermostat batteries, if it uses them.', 'Check the breaker and switch it back on only once.', 'If it trips again, leave it off and call us.']],
+      ['High power bill', 'uses too much power', 'It can be a dirty unit, leaking ducts or a very old air conditioner.', ['Change the filter.', 'Compare your bill with the same month last year.', 'Tell us how old the unit is.']],
+    ],
+  };
+  const TEXT = {
+    es: {
+      first: 'Antes de llamar, mira esto', where: ['Casa', 'Apartamento', 'Negocio'], whereSay: ['una casa', 'un apartamento', 'un negocio'], when: ['Hoy', 'Esta semana', 'Sin apuro'], whenSay: ['lo necesito hoy', 'me sirve esta semana', 'no tengo apuro'],
+      say: (s, p, w) => ['Hola, mi aire ', [s], '. Es en ', [p], ' y ', [w], '. ¿Cuándo pueden venir?'],
+      sent: 'En la página de tu negocio, este mensaje llega directo a tu WhatsApp.', call: 'En la página de tu negocio, este botón llama a tu teléfono.',
+    },
+    en: {
+      first: 'Before you call, look at this', where: ['House', 'Apartment', 'Business'], whereSay: ['a house', 'an apartment', 'a business'], when: ['Today', 'This week', 'No rush'], whenSay: ['I need it today', 'this week works for me', 'I am in no rush'],
+      say: (s, p, w) => ['Hi, my air conditioner ', [s], '. It is in ', [p], ' and ', [w], '. When can you come?'],
+      sent: 'On your business page, this message goes straight to your WhatsApp.', call: 'On your business page, this button calls your phone.',
+    },
+  };
+  let lang = store.get('maahcodev_lang'); if (lang !== 'es' && lang !== 'en') lang = navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+  const T = () => TEXT[lang];
+
+  /* ----- The temperature moves the title, the ruler, the room and the colors of the page ----- */
+  const range = $('#temp'), dial = $('#dial'), root = document.documentElement; let degrees = 74, run = 0;
+  let long = dial.clientWidth; addEventListener('resize', () => { long = dial.clientWidth; heat(degrees); });
+  const heat = (t) => { $$('.nums span', dial).forEach((n) => n.classList.toggle('near', Math.abs((n.dataset.at - 68) / 24 * long - 39 - (t - 68) / 24 * (long - 78)) < 62)); degrees = t; root.style.setProperty('--k', Math.min(1, Math.max(0, (88 - t) / 13)).toFixed(4)); dial.style.setProperty('--at', (t - 68) / 24); $$('[data-temp]').forEach((n) => { const s = Math.round(t) + '°'; if (n.textContent !== s) n.textContent = s; }); };
+  $('.nums', dial).append(...[68, 72, 76, 80, 84, 88, 92].map((t, i) => { const s = el('span', { textContent: t + '°', className: i % 2 ? 'half' : '' }); s.dataset.at = t; s.style.left = ((t - 68) / 24) * 100 + '%'; return s; }));
+  range.addEventListener('input', () => { run++; heat(+range.value); });
+  const coolDown = () => { const me = ++run, t0 = performance.now() + 900; (function f(t) { if (me !== run) return; const k = Math.min(1, Math.max(0, (t - t0) / 4200)), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); heat(89 - 15 * e); range.value = degrees; if (k < 1) requestAnimationFrame(f); })(performance.now()); };
+  heat(calm ? 74 : 89); range.value = degrees;
+  if (!calm) Promise.race([Promise.all($$('#room img').map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 5000))]).then(coolDown);
+
+  /* ----- Air leaving the wall unit: more of it the cooler the room ----- */
+  const air = $('#air'), ax = air.getContext('2d'); let w, h, on = false;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); w = air.clientWidth; h = air.clientHeight; air.width = w * d; air.height = h * d; ax.setTransform(d, 0, 0, d, 0, 0); };
+  const lines = Array.from({ length: 26 }, (_, i) => ({ u: i / 25, p: Math.random(), s: .09 + Math.random() * .07, l: .16 + Math.random() * .16, b: Math.random() }));
+  const blow = (t) => {
+    if (!on) return; ax.clearRect(0, 0, w, h); const k = Math.max(0, Math.min(1, (84 - degrees) / 10));
+    if (k > 0) {
+      const s = Math.max(w / 2000, h / 1000), px = innerWidth > 960 ? .62 : .74, ox = (w - 2000 * s) * px, oy = (h - 1000 * s) * .42, X = (x) => ox + x * s, Y = (y) => oy + y * s;
+      ax.lineCap = 'butt';
+      for (const a of lines) {
+        const q = (a.p + t * .001 * a.s) % 1.25, x0 = 1258 + a.u * 204, x3 = 420 + a.u * 1500 + a.b * 60, at = (v) => { const m = 1 - v; return [X(m * m * m * x0 + 3 * m * m * v * (x0 - 20) + 3 * m * v * v * (x3 * .55 + x0 * .45) + v * v * v * x3), Y(m * m * m * 292 + 3 * m * m * v * 420 + 3 * m * v * v * (560 + 60 * a.b) + v * v * v * (790 + 150 * a.b) + Math.sin(v * 7 + t * .0008 + a.b * 6) * 9)]; };
+        for (let n = 0; n < 12; n++) { const v0 = q - a.l * (n / 12), v1 = q - a.l * ((n + 1) / 12); if (v1 < 0 || v0 > 1) continue; const A = at(v0), B = at(v1); ax.globalAlpha = k * .3 * (1 - n / 12) * Math.min(1, v0 * 6) * (1 - v0 * .7); ax.strokeStyle = '#f2fbff'; ax.lineWidth = (3 + 13 * v0) * Math.max(.6, s * 1.3); ax.beginPath(); ax.moveTo(...A); ax.lineTo(...B); ax.stroke(); }
+      }
+    }
+    requestAnimationFrame(blow);
+  };
+  if (!calm) { size(); addEventListener('resize', size); new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { size(); requestAnimationFrame(blow); } }).observe(air); }
+
+  /* ----- What is wrong ----- */
+  let sign = 0, where = 0, when = 0, last = []; const signs = $('#signs');
+  const write = () => { const parts = T().say(SIGNS[lang][sign][1], T().whereSay[where], T().whenSay[when]); $('#bubble').replaceChildren(...parts.map((p) => Array.isArray(p) ? el('mark', { textContent: p[0], className: last.length && !last.includes(p[0]) ? 'new' : '' }) : p)); last = parts.flat(); };
+  const showSign = (fresh) => {
+    const [name, , may, checks] = SIGNS[lang][sign];
+    [...signs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === sign); b.tabIndex = i === sign ? 0 : -1; }); $('#answer').setAttribute('aria-labelledby', 'sign' + sign);
+    $('#advice').replaceChildren(el('div', { className: fresh ? 'new' : '' }, el('h3', { textContent: name }), el('p', { className: 'may', textContent: may }), el('h4', { textContent: T().first }), el('ul', { className: 'checks' }, ...checks.map((c) => el('li', { textContent: c }))))); write();
+  };
+  const choose = (i) => { sign = i; showSign(true); };
+  signs.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); choose((sign + d + 6) % 6); signs.children[sign].focus(); });
+  const drawHelp = () => {
+    signs.replaceChildren(...SIGNS[lang].map(([name], i) => { const b = el('button', { type: 'button', id: 'sign' + i, onclick: () => choose(i) }, el('span', { textContent: name })); b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'answer'); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8h18M13 1.500L19.5 8 13 14.5"/></svg>'); return b; }));
+    const radios = (box, name, list, now, set) => box.replaceChildren(...list.map((t, i) => el('label', {}, el('input', { type: 'radio', name, checked: i === now, onchange: () => { set(i); write(); } }), el('span', { textContent: t }))));
+    radios($('#where'), 'where', T().where, where, (i) => { where = i; }); radios($('#when'), 'when', T().when, when, (i) => { when = i; }); last = []; showSign();
+  };
+  let timer; const toast = (t) => { const n = $('#toast'); n.textContent = t; n.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => n.classList.remove('on'), 5200); };
+  $('#send').onclick = () => toast(T().sent);
+  $$('[data-demo=call]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(T().call); }));
+
+  /* ----- Language ----- */
+  $$('[data-en]').forEach((n) => { n.dataset.es = n.textContent; }); $$('[data-en-alt]').forEach((n) => { n.dataset.esAlt = n.alt; }); $$('[data-en-label]').forEach((n) => { n.dataset.esLabel = n.getAttribute('aria-label'); });
+  const speak = (l) => {
+    lang = l; store.set('maahcodev_lang', l); root.lang = l;
+    $$('[data-en]').forEach((n) => { n.textContent = n.dataset[l]; }); $$('[data-en-alt]').forEach((n) => { n.alt = n.dataset[l + 'Alt']; }); $$('[data-en-label]').forEach((n) => n.setAttribute('aria-label', n.dataset[l + 'Label']));
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l)); drawHelp();
+  };
+  $$('.lang button').forEach((b) => { b.onclick = () => speak(b.dataset.lang); }); speak(lang);
+
+  /* ----- The unit comes apart: 40 pictures, one for each bit of scroll ----- */
+  const COUNT = 40, STOPS = [.26, .51, .755, 1], unit = $('#unit'), ux = unit.getContext('2d'), pics = [], steps = $$('.part'); let shown = -1, want = 0;
+  const draw = () => { let i = want; while (i >= 0 && !(pics[i] && pics[i].complete && pics[i].naturalWidth)) i--; if (i < 0 || i === shown) return; shown = i; ux.clearRect(0, 0, 900, 900); ux.drawImage(pics[i], 0, 0, 900, 900); };
+  const load = () => { for (let i = 0; i < COUNT; i++) { const p = pics[i] = new Image(); p.onload = draw; p.src = `/assets/demos/aire-sereno/partes/${String(i).padStart(2, '0')}.webp`; } };
+  const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); load(); } }, { rootMargin: '1400px 0px' }); early.observe($('#parts'));
+  const apart = () => {
+    const mid = innerHeight * (innerWidth > 860 ? .54 : .7), c = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + (innerWidth > 860 ? r.height / 2 : r.height * .38); });
+    let t; if (mid <= c[0]) t = STOPS[0] * Math.max(0, 1 - (c[0] - mid) / (innerHeight * .62)); else if (mid >= c[3]) t = 1; else { const i = c.findIndex((v, n) => mid >= v && mid < c[n + 1]); t = STOPS[i] + (STOPS[i + 1] - STOPS[i]) * ((mid - c[i]) / (c[i + 1] - c[i])); }
+    const near = c.reduce((b, v, i) => Math.abs(v - mid) < Math.abs(c[b] - mid) ? i : b, 0); steps.forEach((s, i) => s.classList.toggle('now', i === near));
+    want = Math.round((calm ? STOPS[near] : t) * (COUNT - 1)); draw();
+  };
+  addEventListener('scroll', apart, { passive: true }); addEventListener('resize', apart); apart();
+
+  /* ----- The two filters ----- */
+  const pair = $$('#pair button'), texts = $$('#pair-text p'); const open = (i) => { pair.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); texts.forEach((p, n) => p.classList.toggle('on', n === i)); };
+  pair.forEach((b, i) => { b.onclick = () => open(i); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(i); }); });
+
+  /* ----- Seen, and the buttons that stay close on phones ----- */
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('seen'); seen.unobserve(e.target); }), { threshold: 0.12 });
+  $$('.in').forEach((n) => seen.observe(n));
+  const stay = $('#stay'), bar = $('.bar'), burger = $('#burger'); let past = false, asking = false;
+  const showStay = () => stay.classList.toggle('on', past && !asking && !bar.classList.contains('open'));
+  new IntersectionObserver(([e]) => { past = !e.isIntersecting; showStay(); }, { rootMargin: '-80px 0px 0px' }).observe($('#inicio'));
+  new IntersectionObserver(([e]) => { asking = e.isIntersecting; showStay(); }, { rootMargin: '-25% 0px -15% 0px' }).observe($('#problema'));
+
+  /* ----- Menu on phones and tablets ----- */
+  const menu = (show) => { bar.classList.toggle('open', show); burger.setAttribute('aria-expanded', show); showStay(); };
+  burger.onclick = () => menu(!bar.classList.contains('open'));
+  $('#veil').onclick = () => menu(false);
+  $$('#drop a').forEach((a) => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); burger.focus(); } });
+  matchMedia('(min-width: 961px)').addEventListener('change', () => menu(false));
+})();
+</script>
+</body>
+</html>
