@@ -27,7 +27,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outlin
 </style>
 </head>
 <body>
-<p style="margin:0;padding:10px 20px;background:#0d3440;color:#fff;text-align:center;font-size:15px">Página de ejemplo. El negocio y el teléfono son inventados. <a href="/#contact" style="color:#ffd43d;font-weight:800">Quiero una para mi negocio</a></p>
+<p style="margin:0;padding:10px 20px;background:#0d3440;color:#fff;text-align:center;font-size:15px">Página de ejemplo. El negocio y el teléfono son inventados. <a href="/websites/#contact" style="color:#ffd43d;font-weight:800">Quiero una para mi negocio</a></p>
 
 <!-- 1. ARRIBA: quién eres, qué haces y el botón -->
 <style>
@@ -182,7 +182,7 @@ details p { padding-bottom: 20px; max-width: 34em; }
     </div>
     <aside class="opinion">
       <h3>Aquí va la opinión de un cliente</h3>
-      <p>Pídele a un cliente contento dos líneas y permiso para poner su nombre. Mientras no tengas una de verdad, deja este cuadro fuera de la página.</p>
+      <p>En la página de tu negocio ponemos lo que dijo un cliente de verdad, con su nombre y su permiso.</p>
     </aside>
   </div>
 </section>
@@ -207,5 +207,14 @@ footer .caja { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
 </section>
 <footer><div class="caja"><span>Limpieza Marea, Miami, Florida</span><span>Negocio y teléfono inventados. Página de ejemplo de Maahcodev.</span></div></footer>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .boton { transition: transform .25s; } .boton:hover { transform: translateY(-3px); }
+  @supports (animation-timeline: view()) {
+    .lista article, .fotos figure, .dos > *, #precio .caja > * { animation: entrar linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(46px); } }
+</style>
 </body>
 </html>

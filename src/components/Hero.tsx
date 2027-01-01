@@ -5,14 +5,14 @@ import { ArrowRight, Mail, Pause, PhoneCall, Play, UserPlus } from 'lucide-react
 import { useLanguage } from '../context/LanguageContext';
 import { EASE, useLoop, useMovement } from '../motion';
 
-const rise = (delay: number) => ({
+export const rise = (delay: number) => ({
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, delay, ease: EASE },
 });
 
 /** The last word changes; the space for the longest one is always reserved. */
-const Ending: React.FC<{ endings: string[] }> = ({ endings }) => {
+export const Ending: React.FC<{ endings: string[] }> = ({ endings }) => {
   const word = endings[useLoop(endings.length, 3200)];
   const longest = endings.reduce((a, b) => (b.length > a.length ? b : a));
   return (
@@ -30,12 +30,23 @@ const Ending: React.FC<{ endings: string[] }> = ({ endings }) => {
   );
 };
 
+/** Stops and resumes everything that moves by itself. */
+export const PauseButton: React.FC = () => {
+  const { t } = useLanguage();
+  const { moving, setMoving } = useMovement();
+  const label = moving ? t.pause : t.play;
+  return (
+    <button type="button" onClick={() => setMoving(!moving)} aria-label={label} title={label} className="shrink-0 h-11 w-11 grid place-items-center rounded-lg border border-line cursor-pointer hover:text-ink motion-reduce:hidden">
+      {moving ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
+    </button>
+  );
+};
+
 const STORY_ICONS = [UserPlus, Mail, PhoneCall];
 
 /** The product at work: a customer arrives, you are told, you win the job. */
 const Scene: React.FC = () => {
   const { t, language } = useLanguage();
-  const { moving, setMoving } = useMovement();
   const step = useLoop(3, 2600);
   const { scrollY } = useScroll();
   const slow = useTransform(scrollY, [0, 700], [0, -36]);
@@ -72,9 +83,7 @@ const Scene: React.FC = () => {
       </div>
       <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-soft">
         {t.hero.caption}
-        <button type="button" onClick={() => setMoving(!moving)} aria-label={moving ? t.pause : t.play} title={moving ? t.pause : t.play} className="shrink-0 h-11 w-11 grid place-items-center rounded-lg border border-line cursor-pointer hover:text-ink motion-reduce:hidden">
-          {moving ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
-        </button>
+        <PauseButton />
       </figcaption>
     </figure>
   );

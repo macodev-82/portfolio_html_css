@@ -11,7 +11,7 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xwvzozok';
 
 const fieldClass = 'mt-2 w-full min-h-12 px-4 py-3 rounded-xl bg-page border border-line text-ink text-base transition-[border-color,box-shadow] focus:outline-none focus:border-accent focus:shadow-[0_0_0_4px_var(--glow)]';
 
-export const Contact: React.FC = () => {
+export const Contact: React.FC<{ title?: string; intro?: string }> = ({ title, intro }) => {
   const { t } = useLanguage();
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
@@ -37,8 +37,8 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16">
       <div>
-        <Reveal><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">{t.contact.title}</h2></Reveal>
-        <Reveal delay={0.1} className="mt-5 text-lg text-soft">{t.contact.intro}</Reveal>
+        <Reveal><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">{title ?? t.contact.title}</h2></Reveal>
+        <Reveal delay={0.1} className="mt-5 text-lg text-soft">{intro ?? t.contact.intro}</Reveal>
         <Reveal delay={0.2} className="mt-10">
           <h3 className="font-extrabold">{t.contact.direct}</h3>
           <ul className="mt-3 space-y-1">

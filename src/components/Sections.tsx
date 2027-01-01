@@ -6,7 +6,7 @@ import { FLOWPILOT_URL } from '../content';
 import { useLanguage } from '../context/LanguageContext';
 import { EASE, Reveal, useMovement } from '../motion';
 
-const Title: React.FC<{ children: string; className?: string }> = ({ children, className = '' }) => (
+export const Title: React.FC<{ children: string; className?: string }> = ({ children, className = '' }) => (
   <h2 className={`text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance ${className}`}>
     {children.split(' ').map((word, index) => (
       <span key={`${word}${index}`} className="inline-block overflow-hidden align-bottom pb-1">

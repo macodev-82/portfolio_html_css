@@ -6,44 +6,49 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { EASE } from '../motion';
 
-const SECTIONS = ['project', 'services', 'process', 'about', 'contact'] as const;
+export interface HeaderLink {
+  id: string;
+  label: string;
+}
 
 /** Which section is on screen, for the line that slides under the menu. */
-function useCurrentSection(): string {
+function useCurrentSection(ids: string): string {
   const [current, setCurrent] = useState('');
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && setCurrent(entry.target.id)),
       { rootMargin: '-45% 0px -50% 0px' }
     );
-    for (const id of ['hero', ...SECTIONS]) {
+    for (const id of ['hero', ...ids.split(' ')]) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [ids]);
   return current;
 }
 
-export const Header: React.FC = () => {
+/** `sections` are on this page; `home` is only given on pages that are not the home page. */
+export const Header: React.FC<{ sections: HeaderLink[]; home?: string }> = ({ sections, home }) => {
   const { t, language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const current = useCurrentSection();
+  const current = useCurrentSection(sections.map(({ id }) => id).join(' '));
   const progress = useSpring(useScroll().scrollYProgress, { stiffness: 160, damping: 30 });
+  const links = [...(home ? [{ id: 'home', label: home, href: '/' }] : []), ...sections.map((section) => ({ ...section, href: `#${section.id}` }))];
   const themeLabel = theme === 'dark' ? t.themeToLight : t.themeToDark;
 
   return (
     <header className="sticky top-0 z-40 bg-page/90 backdrop-blur-md border-b border-line">
       <div className="max-w-7xl mx-auto h-18 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href="#hero" className="font-mono text-lg font-semibold whitespace-nowrap py-2" aria-label="Maahcodev">
+        <a href={home ? '/' : '#hero'} className="font-mono text-lg font-semibold whitespace-nowrap py-2" aria-label="Maahcodev">
           <span className="text-accent">~/</span> maahcodev
         </a>
 
         <nav className="hidden lg:flex items-center gap-1">
-          {SECTIONS.map((id) => (
-            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} className="relative px-3.5 py-3 text-[0.95rem] font-semibold text-soft hover:text-ink transition-colors aria-[current=true]:text-ink">
-              {t.nav[id]}
+          {links.map(({ id, label, href }) => (
+            <a key={id} href={href} aria-current={current === id ? 'true' : undefined} className="relative px-3.5 py-3 text-[0.95rem] font-semibold text-soft hover:text-ink transition-colors aria-[current=true]:text-ink">
+              {label}
               {current === id && (
                 <motion.span layoutId="here" className="absolute inset-x-3.5 bottom-1.5 h-0.5 bg-accent" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
               )}
@@ -80,9 +85,9 @@ export const Header: React.FC = () => {
         {open && (
           <motion.nav id="phone-menu" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={{ duration: 0.35, ease: EASE }} className="lg:hidden overflow-hidden border-t border-line">
             <div className="px-4 py-3">
-              {SECTIONS.map((id, index) => (
-                <motion.a key={id} href={`#${id}`} onClick={() => setOpen(false)} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * index, ease: EASE }} className="block py-3.5 text-lg font-bold border-b border-line last:border-0">
-                  {t.nav[id]}
+              {links.map(({ id, label, href }, index) => (
+                <motion.a key={id} href={href} onClick={() => setOpen(false)} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * index, ease: EASE }} className="block py-3.5 text-lg font-bold border-b border-line last:border-0">
+                  {label}
                 </motion.a>
               ))}
             </div>

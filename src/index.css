@@ -87,10 +87,9 @@ body { margin: 0; background: var(--page); color: var(--ink); font-family: var(-
 a:hover .underlined, .underlined:hover { background-size: 0 2px; background-position: 100% 100%; }
 
 /* ---------- Hero ---------- */
-.letter { display: inline-block; animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 32ms); }
+.letter { display: inline-block; white-space: pre; animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 32ms); }
 @keyframes letter-in { from { opacity: 0; transform: translateY(0.55em) rotate(7deg); filter: blur(5px); } }
 .bob { animation: bob 7s ease-in-out infinite; }
-.bob-late { animation: bob 7s ease-in-out -3s infinite; }
 @keyframes bob { 50% { transform: translateY(-12px); } }
 
 /* ---------- The kinds of business, passing by ---------- */
@@ -99,8 +98,20 @@ a:hover .underlined, .underlined:hover { background-size: 0 2px; background-posi
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* ---------- Websites page: a real page scrolling inside its frame, and the barbershop ---------- */
+.page-window { container-type: size; overflow: hidden; }
+.page-scroll { display: block; width: 100%; height: auto; animation: page-scroll 24s ease-in-out infinite alternate; }
+.page-window:hover .page-scroll { animation-play-state: paused; }
+@keyframes page-scroll { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+.pole { background: repeating-linear-gradient(-45deg, #c8323c 0 9px, #f4f7fb 9px 18px, #24589c 18px 27px, #f4f7fb 27px 36px); background-size: 50.91px 50.91px; animation: pole 1.8s linear infinite; }
+@keyframes pole { to { background-position: 0 -50.91px; } }
+.snip { animation: snip 1.6s ease-in-out infinite; }
+@keyframes snip { 50% { transform: rotate(-16deg) scale(1.08); } }
+
 /* ---------- Stop button and reduced motion ---------- */
-[data-moving='false'] :is(.backdrop::before, .backdrop::after, .edge::after, .bob, .bob-late, .marquee-track, .button-main::after) { animation-play-state: paused; }
+/* Written one by one: ::before and ::after do not work inside :is(). */
+[data-moving='false'] .backdrop::before, [data-moving='false'] .backdrop::after, [data-moving='false'] .edge::after, [data-moving='false'] .button-main::after,
+[data-moving='false'] :is(.bob, .marquee-track, .page-scroll, .pole, .snip) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }

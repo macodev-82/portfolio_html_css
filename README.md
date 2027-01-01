@@ -7,11 +7,11 @@ Personal page of **Marcos Alvarez (Maahcodev)**, for two visitors: service busin
 ## What is inside
 
 - The home page (`src/`): FlowPilot, services, how the work goes, about, contact form and a printable résumé
-- The page for businesses (`public/websites/`) and an example cleaning website (`public/demos/limpieza-marea/`)
+- The page for businesses (`src/Websites.tsx`, opens at `/websites/`) and an example cleaning website (`public/demos/limpieza-marea/`)
 - Spanish and English, light and dark colors, phone to desktop
 - Movement with a pause button; it also respects the device's "reduce motion" setting
 
-All texts live in `src/content.ts`. Colors live at the top of `src/index.css`.
+All texts live in `src/content.ts`; to show a new project on the websites page, add it to `EXAMPLES` there. Colors live at the top of `src/index.css`.
 
 ## Technologies
 
