@@ -5,6 +5,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { EASE } from '../motion';
+import { Logo } from './Logo';
 
 export interface HeaderLink {
   id: string;
@@ -40,9 +41,9 @@ export const Header: React.FC<{ sections: HeaderLink[]; home?: string }> = ({ se
 
   return (
     <header className="sticky top-0 z-40 bg-page/90 backdrop-blur-md border-b border-line">
-      <div className="max-w-7xl mx-auto h-18 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href={home ? '/' : '#hero'} className="font-mono text-lg font-semibold whitespace-nowrap py-2" aria-label="Maahcodev">
-          <span className="text-accent">~/</span> maahcodev
+      <div className="max-w-7xl mx-auto h-18 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+        <a href={home ? '/' : '#hero'} className="py-2 text-[clamp(0.9rem,calc(10vw-22px),1.5rem)] leading-none" aria-label="Maahcodev">
+          <Logo short />
         </a>
 
         <nav className="hidden lg:flex items-center gap-1">

@@ -5,7 +5,6 @@
 @theme inline {
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'Fira Code', ui-monospace, monospace;
   --color-page: var(--page);
   --color-band: var(--band);
   --color-panel: var(--panel);
@@ -85,6 +84,12 @@ body { margin: 0; background: var(--page); color: var(--ink); font-family: var(-
 
 .underlined { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 3px; transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 a:hover .underlined, .underlined:hover { background-size: 0 2px; background-position: 100% 100%; }
+
+/* ---------- Logo ---------- */
+.logo path { stroke-dasharray: 1 2; animation: logo-draw 0.42s cubic-bezier(0.5, 0, 0.3, 1) both; animation-delay: calc(0.2s + var(--i) * 0.2s); }
+a:hover .logo path { animation-name: logo-draw-again; animation-delay: calc(var(--i) * 0.13s); }
+@keyframes logo-draw { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } }
+@keyframes logo-draw-again { from { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: 1; } }
 
 /* ---------- Hero ---------- */
 .letter { display: inline-block; white-space: pre; animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 32ms); }

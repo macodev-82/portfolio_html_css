@@ -275,17 +275,17 @@ const en: Content = {
 /** To show a new project on the websites page, add it here. */
 export const EXAMPLES: { name: string; url: string; pictures: string; kind: Record<Language, string>; body: Record<Language, string>; points: Record<Language, string[]> }[] = [
   {
-    name: 'Limpieza Marea',
+    name: 'Marea',
     url: '/demos/limpieza-marea/',
     pictures: '/assets/demos/limpieza-marea',
-    kind: { es: 'Página para una limpieza de casas', en: 'Website for a house-cleaning business' },
+    kind: { es: 'Página para una empresa de limpieza de casas', en: 'Website for a house-cleaning business' },
     body: {
-      es: 'Una página alegre que explica los servicios y cómo pedir precio, con el botón de WhatsApp siempre cerca.',
-      en: 'A cheerful page in Spanish that explains the services and how to ask for a price, with the WhatsApp button always close.',
+      es: 'Al abrirla, la sala pasa de sucia a limpia delante de ti. El cliente compara, mira qué incluye y su mensaje de WhatsApp se escribe solo.',
+      en: 'When it opens, the living room goes from dirty to clean in front of you. The customer compares, sees what is included, and the WhatsApp message writes itself.',
     },
     points: {
-      es: ['Antes y después', 'Preguntas de los clientes', 'Botones de WhatsApp y llamada'],
-      en: ['Before and after', 'Customer questions', 'WhatsApp and call buttons'],
+      es: ['Antes y después que se mueve con el dedo', 'Pedido de precio por WhatsApp', 'En español y en inglés'],
+      en: ['Before and after you drag with your finger', 'Price request by WhatsApp', 'In Spanish and English'],
     },
   },
 ];

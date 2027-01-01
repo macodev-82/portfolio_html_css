@@ -122,12 +122,12 @@ const Examples: React.FC = () => {
               <a href={example.url} tabIndex={-1} aria-hidden="true" className="tilt relative block pr-[12%] pb-10">
                 <span className="block rounded-2xl border border-line bg-band p-2 sm:p-3 shadow-2xl shadow-black/25">
                   <span className="page-window block rounded-lg aspect-[16/11]">
-                    <img src={`${example.pictures}/page-desktop.webp`} alt="" width={1280} height={2782} loading="lazy" className="page-scroll" />
+                    <img src={`${example.pictures}/page-desktop-${language}.webp`} alt="" width={1280} height={2967} loading="lazy" className="page-scroll" />
                   </span>
                 </span>
                 <span className="absolute right-0 bottom-0 w-[27%] rounded-[1.3rem] border-4 border-[#101d33] bg-[#101d33] shadow-2xl shadow-black/40">
                   <span className="page-window block rounded-[1rem] aspect-[9/18]">
-                    <img src={`${example.pictures}/page-phone.webp`} alt="" width={585} height={5775} loading="lazy" className="page-scroll" />
+                    <img src={`${example.pictures}/page-phone-${language}.webp`} alt="" width={585} height={4088} loading="lazy" className="page-scroll" />
                   </span>
                 </span>
               </a>

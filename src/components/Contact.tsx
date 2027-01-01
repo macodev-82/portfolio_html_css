@@ -5,6 +5,7 @@ import { ArrowUp, CircleCheck, Github, Linkedin, Mail, Send } from 'lucide-react
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../content';
 import { useLanguage } from '../context/LanguageContext';
 import { Reveal } from '../motion';
+import { Logo } from './Logo';
 
 /** Messages arrive at Marcos's own inbox through this form service. */
 const FORM_ENDPOINT = 'https://formspree.io/f/xwvzozok';
@@ -93,7 +94,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-line bg-band">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-4 text-soft">
-        <p><span className="font-mono font-semibold text-ink"><span className="text-accent">~/</span> maahcodev</span><span className="block text-sm mt-1">{t.footer}</span></p>
+        <div><Logo className="text-xl leading-none text-ink" /><span className="block text-sm mt-2">{t.footer}</span></div>
         <a href="#hero" className="group inline-flex items-center gap-2 min-h-11 font-bold text-ink"><span className="underlined">{t.top}</span><ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-1" aria-hidden="true" /></a>
       </div>
     </footer>
