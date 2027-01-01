@@ -295,7 +295,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'actions',
       icon: <Linkedin className="w-4 h-4 text-sky-600" />,
       action: () => {
-        window.open('https://www.linkedin.com/in/marcos-alvarez', '_blank');
+        window.open('https://www.linkedin.com/in/marcos-alvarez-6487b5185', '_blank');
         onClose();
       },
       keywords: ['linkedin', 'perfil', 'red']

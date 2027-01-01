@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/marcos-alvarez"
+                href="https://www.linkedin.com/in/marcos-alvarez-6487b5185"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"

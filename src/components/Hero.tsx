@@ -146,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </a>
                   <a
                     id="hero-social-linkedin"
-                    href="https://www.linkedin.com/in/marcos-alvarez"
+                    href="https://www.linkedin.com/in/marcos-alvarez-6487b5185"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"

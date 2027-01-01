@@ -50,7 +50,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 **Python Backend & Full-Stack Developer**
 - Email: maahcodev@gmail.com
 - GitHub: https://github.com/macodev-82
-- LinkedIn: https://www.linkedin.com/in/marcos-alvarez
+- LinkedIn: https://www.linkedin.com/in/marcos-alvarez-6487b5185
 
 ---
 
@@ -89,7 +89,7 @@ ${projectsMd}
           email: "maahcodev@gmail.com",
           profiles: [
             { network: "GitHub", url: "https://github.com/macodev-82" },
-            { network: "LinkedIn", url: "https://www.linkedin.com/in/marcos-alvarez" }
+            { network: "LinkedIn", url: "https://www.linkedin.com/in/marcos-alvarez-6487b5185" }
           ]
         },
         skills: [
@@ -230,7 +230,7 @@ ${projectsMd}
                   </span>
                   <span className="flex items-center gap-1">
                     <Linkedin className="w-3.5 h-3.5 text-amber-500" />
-                    linkedin.com/in/marcos-alvarez
+                    linkedin.com/in/marcos-alvarez-6487b5185
                   </span>
                 </div>
               </div>

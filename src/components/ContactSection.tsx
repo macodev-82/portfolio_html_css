@@ -210,7 +210,7 @@ export const ContactSection: React.FC = () => {
               {/* LinkedIn */}
               <a
                 id="contact-channel-linkedin"
-                href="https://www.linkedin.com/in/marcos-alvarez"
+                href="https://www.linkedin.com/in/marcos-alvarez-6487b5185"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group"
