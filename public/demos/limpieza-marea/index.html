@@ -40,7 +40,7 @@ button { cursor: pointer; }
 .note a { color: var(--gold); font-weight: 700; text-underline-offset: 4px; }
 
 /* ---------- Header ---------- */
-.bar { position: sticky; top: 0; z-index: 5; height: 76px; background: var(--panel); box-shadow: 0 1px 0 var(--line); }
+.bar { position: sticky; top: 0; z-index: 5; height: 76px; }
 .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .name { display: inline-flex; align-items: center; min-height: 48px; gap: 12px; font: 400 1.75rem/1 Marcellus, serif; text-decoration: none; letter-spacing: .01em; }
 .name svg { width: 38px; height: 24px; }
@@ -56,8 +56,30 @@ button { cursor: pointer; }
 .lang button { width: 46px; height: 44px; border: 0; background: none; font-weight: 700; font-size: .9rem; transition: background-color .3s, color .3s; }
 .lang button[aria-pressed=true] { background: var(--ink); color: var(--light); }
 .bar .btn { min-height: 46px; padding: 0 1.35rem; background: var(--ink); color: var(--light); }
-@media (max-width: 920px) { .bar nav { display: none; } }
-@media (max-width: 560px) { .bar .btn { display: none; } }
+@media (max-width: 920px) { .bar > .wrap nav { display: none; } }
+.burger { display: none; position: relative; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: var(--ink); }
+.burger i { position: absolute; left: 14px; width: 20px; height: 2.4px; border-radius: 2px; background: var(--light); transition: transform .45s var(--ease), opacity .25s; }
+.burger i:nth-child(1) { top: 17px; } .burger i:nth-child(2) { top: 23px; } .burger i:nth-child(3) { top: 29px; }
+.burger[aria-expanded=true] i:nth-child(1) { transform: translateY(6px) rotate(45deg); } .burger[aria-expanded=true] i:nth-child(2) { opacity: 0; } .burger[aria-expanded=true] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.drop { position: absolute; z-index: 1; top: 100%; left: 0; right: 0; max-height: calc(100svh - 76px); overflow-y: auto; background: var(--panel); box-shadow: 0 1px 0 var(--line), 0 30px 50px -20px rgb(8 30 31 / .5); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .55s var(--ease), visibility 0s .55s; }
+.drop .wrap { display: block; height: auto; padding: 6px 0 26px; }
+.drop nav { display: block; }
+.drop nav a { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); background: none; font: 400 1.75rem/1.2 Marcellus, serif; }
+.drop .acts { margin-top: 22px; }
+.drop .acts .btn { display: inline-flex; flex: 1; padding: 0 .8rem; white-space: nowrap; min-height: 54px; background: var(--gold); color: #1c1606; }
+.drop .acts .line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* The shade goes over the page but under the bar: both sit behind the bar's contents. */
+.bar::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--panel); box-shadow: 0 1px 0 var(--line); }
+.veil { position: fixed; z-index: -2; inset: 0; background: rgb(9 31 32 / .55); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+@media (max-width: 920px) {
+  .burger { display: block; }
+  .open .drop { clip-path: inset(0 0 -60px 0); visibility: visible; transition: clip-path .55s var(--ease); }
+  .open .veil { opacity: 1; visibility: visible; transition: opacity .4s; }
+  .open .drop nav a, .open .drop .acts { animation: fade .6s var(--ease) both; animation-delay: calc(.06s + var(--i) * .05s); }
+}
+@media (max-width: 560px) { .bar .side .btn { display: none; } }
+@media (max-width: 350px) { .name { font-size: 1.45rem; gap: 8px; } .name svg { width: 30px; } .side { gap: 8px; } .lang button { width: 40px; } }
+@media (max-width: 920px) and (max-height: 480px) { .drop nav a { padding: 8px 0; font-size: 1.35rem; } .drop .acts { margin-top: 14px; } .drop .acts .btn { min-height: 46px; } .drop .wrap { padding-bottom: 14px; } }
 
 /* ---------- Top: the same room, before and after one pass ---------- */
 .top { position: relative; height: max(540px, calc(100svh - 120px)); max-height: 1000px; overflow: hidden; background: #6e6d62; isolation: isolate; }
@@ -90,7 +112,7 @@ button { cursor: pointer; }
 .again:hover span:first-child { transform: rotate(-180deg); }
 .again svg { width: 19px; }
 html:not(.js) .again { display: none; }
-@media (max-width: 760px) { .top::before { background: linear-gradient(to top, rgb(9 31 32 / .96) 0, rgb(9 31 32 / .86) 30%, rgb(9 31 32 / 0) 62%); } .top .wrap { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding-bottom: 26px; } .acts { margin-top: 20px; } .top .acts .btn { flex: 1 1 auto; padding: 0 1rem; } .again { position: absolute; right: 0; top: 16px; padding: 0; min-height: 48px; } .again span:first-child { width: 48px; height: 48px; } .again span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 760px) { .top::before { background: linear-gradient(to top, rgb(9 31 32 / .96) 0, rgb(9 31 32 / .86) 30%, rgb(9 31 32 / 0) 62%); } .top .wrap { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding-bottom: 26px; } .acts { margin-top: 20px; } .top .acts .btn { flex: 1 1 auto; padding: 0 1rem; } .again { position: absolute; right: 0; top: 16px; min-height: 46px; padding: 0 1.1rem 0 .4rem; gap: 9px; font-size: .95rem; } .again span:first-child { width: 36px; height: 36px; } }
 
 @media (max-width: 380px) { .top h1 { font-size: 2.45rem; } .top p { font-size: 1rem; margin-top: 12px; } }
 @media (max-height: 540px) and (orientation: landscape) { .top { height: max(330px, calc(100svh - 76px)); } .top h1 { font-size: 2.5rem; max-width: none; } .top p { margin-top: 12px; } .acts { margin-top: 16px; } .top .wrap { padding-bottom: 18px; flex-direction: row; align-items: flex-end; justify-content: space-between; } .again { position: static; } }
@@ -243,8 +265,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="side">
       <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-label="Español">ES</button><button type="button" data-lang="en" aria-label="English">EN</button></div>
       <a class="btn" href="#precio" data-en="Ask for a price">Pedir precio</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drop" aria-label="Menú" data-en-label="Menu"><i></i><i></i><i></i></button>
     </div>
   </div>
+  <div class="drop" id="drop">
+    <div class="wrap">
+      <nav aria-label="Menú" data-en-label="Menu"><a style="--i:0" href="#servicios" data-en="Services">Servicios</a><a style="--i:1" href="#resultado" data-en="The result">El resultado</a><a style="--i:2" href="#detalle" data-en="What we clean">Qué limpiamos</a><a style="--i:3" href="#preguntas" data-en="Questions">Preguntas</a></nav>
+      <div class="acts" style="--i:4"><a class="btn" href="#precio" data-en="Ask for a price">Pedir precio</a><a class="btn line" href="tel:+13055550148" data-demo="call" data-en="Call">Llamar</a></div>
+    </div>
+  </div>
+  <div class="veil" id="veil"></div>
 </header>
 
 <main>
@@ -320,7 +350,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
 </section>
 
-<section>
+<section id="preguntas">
   <div class="wrap faq">
     <h2 class="in" data-en="What people ask us">Lo que nos preguntan</h2>
     <div class="in" style="--i:1">
@@ -420,10 +450,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   /* ----- Seen, and the header ----- */
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('seen'); if (e.target === ticks) ticks.classList.add('go'); if (e.target.id === 'compare') sway(); seen.unobserve(e.target); }), { threshold: 0.18 });
   $$('.in').forEach((n) => seen.observe(n));
-  const stay = $('#stay'); let past = false, asking = false;
-  const showStay = () => stay.classList.toggle('on', past && !asking);
+  const stay = $('#stay'), bar = $('.bar'), burger = $('#burger'); let past = false, asking = false;
+  const showStay = () => stay.classList.toggle('on', past && !asking && !bar.classList.contains('open'));
   new IntersectionObserver(([e]) => { past = !e.isIntersecting; showStay(); }, { rootMargin: '-80px 0px 0px' }).observe(top);
   new IntersectionObserver(([e]) => { asking = e.isIntersecting; showStay(); }, { rootMargin: '-45% 0px -25% 0px' }).observe($('#precio'));
+
+  /* ----- Menu on phones and tablets ----- */
+  const menu = (show) => { bar.classList.toggle('open', show); burger.setAttribute('aria-expanded', show); showStay(); };
+  burger.onclick = () => menu(!bar.classList.contains('open'));
+  $('#veil').onclick = () => menu(false);
+  $$('#drop a').forEach((a) => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); burger.focus(); } });
+  matchMedia('(min-width: 921px)').addEventListener('change', () => menu(false));
 
   /* ----- Before and after ----- */
   const compare = $('#compare'), range = $('input', compare); let touched = false;
