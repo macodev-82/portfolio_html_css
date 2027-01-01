@@ -52,7 +52,7 @@ button { cursor: pointer; }
 .bar nav a { text-decoration: none; font-weight: 600; padding: 12px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat; transition: background-size .4s var(--ease); }
 .bar nav a:hover { background-size: 100% 1.5px; }
 .side { display: flex; align-items: center; gap: 12px; }
-.lang { display: flex; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(16 41 43 / .4); overflow: hidden; }
+.lang { display: flex; background: rgb(217 226 220 / .8); border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(16 41 43 / .4); overflow: hidden; }
 .lang button { width: 46px; height: 44px; border: 0; background: none; font-weight: 700; font-size: .9rem; transition: background-color .3s, color .3s; }
 .lang button[aria-pressed=true] { background: var(--ink); color: var(--light); }
 .bar .btn { min-height: 46px; padding: 0 1.35rem; background: var(--ink); color: var(--light); }
@@ -71,7 +71,7 @@ button { cursor: pointer; }
 .edge i { position: absolute; inset: 0; background: #fffdf4; clip-path: polygon(calc(var(--w) + 6.8%) 0, calc(var(--w) + 7.1%) 0, calc(var(--w) - 6.9%) 100%, calc(var(--w) - 7.2%) 100%); }
 .edge.glow { filter: blur(26px); opacity: .75; }
 .edge.glow i { clip-path: polygon(calc(var(--w) + 2%) 0, calc(var(--w) + 8%) 0, calc(var(--w) - 6%) 100%, calc(var(--w) - 12%) 100%); }
-.top::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 78% 92% at 0 100%, rgb(9 31 32 / .95) 0, rgb(9 31 32 / .84) 40%, rgb(9 31 32 / 0) 100%), linear-gradient(to top, rgb(9 31 32 / .55), rgb(9 31 32 / 0) 34%), linear-gradient(to bottom, rgb(217 226 220 / .7), rgb(217 226 220 / 0) 130px); }
+.top::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 78% 92% at 0 100%, rgb(9 31 32 / .95) 0, rgb(9 31 32 / .84) 40%, rgb(9 31 32 / 0) 100%), linear-gradient(to top, rgb(9 31 32 / .55), rgb(9 31 32 / 0) 34%), linear-gradient(to bottom, rgb(217 226 220 / .94), rgb(217 226 220 / .82) 62px, rgb(217 226 220 / 0) 150px); }
 #motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 2s 1s; pointer-events: none; }
 .done #motes { opacity: 1; }
 .top .wrap { position: relative; z-index: 2; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: clamp(30px, 6vh, 64px); color: var(--light); }
@@ -89,7 +89,7 @@ button { cursor: pointer; }
 .again:hover span:first-child { transform: rotate(-180deg); }
 .again svg { width: 19px; }
 html:not(.js) .again { display: none; }
-@media (max-width: 760px) { .top::before { background: linear-gradient(to top, rgb(9 31 32 / .96) 0, rgb(9 31 32 / .86) 30%, rgb(9 31 32 / 0) 62%), linear-gradient(to bottom, rgb(217 226 220 / .7), rgb(217 226 220 / 0) 130px); } .top .wrap { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding-bottom: 26px; } .acts { margin-top: 20px; } .top .acts .btn { flex: 1 1 auto; } .again { position: absolute; right: 0; top: 92px; padding: 0; min-height: 48px; } .again span:first-child { width: 48px; height: 48px; } .again span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 760px) { .top::before { background: linear-gradient(to top, rgb(9 31 32 / .96) 0, rgb(9 31 32 / .86) 30%, rgb(9 31 32 / 0) 62%), linear-gradient(to bottom, rgb(217 226 220 / .94), rgb(217 226 220 / .82) 62px, rgb(217 226 220 / 0) 150px); } .top .wrap { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px; padding-bottom: 26px; } .acts { margin-top: 20px; } .top .acts .btn { flex: 1 1 auto; } .again { position: absolute; right: 0; top: 92px; padding: 0; min-height: 48px; } .again span:first-child { width: 48px; height: 48px; } .again span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* ---------- Things come in when they are seen ---------- */
 .js .in { opacity: 0; transform: translateY(44px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
