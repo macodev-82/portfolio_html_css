@@ -37,7 +37,7 @@ export interface Project {
   metrics: ProjectMetric[];
   codeSnippet?: ProjectCodeSnippet;
   mockup: ProjectMockup;
-  demoType: 'media_library' | 'exercise_checker' | 'file_explorer';
+  demoType?: 'media_library' | 'exercise_checker' | 'file_explorer';
 }
 
 export interface ServiceItem {

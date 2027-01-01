@@ -47,8 +47,8 @@
       'websites-demos-title': 'Explore website concepts built around real service-business needs.',
       'websites-demos-description': 'Each demo presents a distinct visual direction, responsive experience and clear path from first impression to contact.',
       'websites-demo-fictional': 'Fictional demo',
-      'websites-demo-type': 'Service platform & architecture showcase',
-      'websites-demo-description': 'A premium bilingual residential cleaning platform with a real-time quoting and booking engine, live service tracking and a before/after showcase — paired with an interactive enterprise architecture demo covering microservices, observability, security and CI/CD.',
+      'websites-demo-type': 'Booking platform concept',
+      'websites-demo-description': 'A bilingual concept for a residential cleaning company: an instant price estimator, booking, live service tracking and a before/after comparison.',
       'websites-demo-tag-estimator': 'Interactive Estimator',
       'websites-demo-tag-dispatch': 'Live Dispatch',
       'websites-demo-tag-before-after': 'Before/After',
@@ -56,6 +56,8 @@
       'websites-demo-tag-responsive': 'Responsive',
       'websites-demo-tag-accessible': 'Accessible',
       'websites-demo-live': 'Live Demo',
+      'websites-marea-type': 'One-page website',
+      'websites-marea-description': 'A bright one-page site in Spanish for a house-cleaning business: services, before and after, how to ask for a price, and buttons for WhatsApp and calls.',
       'websites-demo-similar': 'Request a Similar Project',
       'websites-problem-eyebrow': 'The problem',
       'websites-problem-title': 'It is harder for clients to choose your business when your online presence does not clearly explain what you offer.',
@@ -167,8 +169,8 @@
       'websites-demos-title': 'Explora conceptos de sitios web creados para necesidades reales de negocios de servicios.',
       'websites-demos-description': 'Cada demo presenta una dirección visual diferente, una experiencia responsive y un camino claro desde la primera impresión hasta el contacto.',
       'websites-demo-fictional': 'Demo ficticia',
-      'websites-demo-type': 'Plataforma de servicio y vitrina de arquitectura',
-      'websites-demo-description': 'Una plataforma bilingüe premium de reservas de limpieza residencial con motor de cotización y reserva en tiempo real, seguimiento en vivo del servicio y comparador antes/después — junto a una vitrina interactiva de arquitectura empresarial que cubre microservicios, observabilidad, seguridad y CI/CD.',
+      'websites-demo-type': 'Concepto de plataforma de reservas',
+      'websites-demo-description': 'Un concepto bilingüe para una empresa de limpieza de casas: calculadora de precio al momento, reservas, seguimiento del servicio en vivo y comparación de antes y después.',
       'websites-demo-tag-estimator': 'Cotizador Interactivo',
       'websites-demo-tag-dispatch': 'Live Dispatch',
       'websites-demo-tag-before-after': 'Antes/Después',
@@ -176,6 +178,8 @@
       'websites-demo-tag-responsive': 'Responsive',
       'websites-demo-tag-accessible': 'Accesible',
       'websites-demo-live': 'Ver demo',
+      'websites-marea-type': 'Página web sencilla',
+      'websites-marea-description': 'Una página alegre en español para un negocio de limpieza de casas: servicios, antes y después, cómo pedir precio y botones para WhatsApp y llamar.',
       'websites-demo-similar': 'Solicitar un proyecto similar',
       'websites-problem-eyebrow': 'El problema',
       'websites-problem-title': 'Es más difícil que los clientes elijan tu negocio cuando tu presencia digital no explica claramente lo que ofreces.',
@@ -266,7 +270,11 @@
     ? language
     : 'en';
 
-  let currentLanguage = normalizeLanguage(getStoredPreference('lang'));
+  // Same choice as the portfolio's home page, then the browser's own language.
+  let currentLanguage = normalizeLanguage(
+    getStoredPreference('maahcodev_lang')
+      || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en')
+  );
   let currentTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
   const languageToggle = document.querySelector('.lang-toggle');
@@ -294,7 +302,7 @@
       delete document.documentElement.dataset.theme;
     }
 
-    if (persist) storePreference('theme', currentTheme);
+    if (persist) storePreference('maahcodev_theme', currentTheme);
     updateThemeControl();
   };
 
@@ -340,7 +348,7 @@
     currentLanguage = normalizeLanguage(language);
     document.documentElement.lang = currentLanguage;
 
-    if (persist) storePreference('lang', currentLanguage);
+    if (persist) storePreference('maahcodev_lang', currentLanguage);
 
     updateMetadata(currentLanguage);
     applyTranslations(currentLanguage);

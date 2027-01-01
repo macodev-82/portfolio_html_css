@@ -147,42 +147,15 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     id="btn-header-command-palette"
                     onClick={onOpenCommandPalette}
-                    className="h-9 flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs group"
-                    title="Abrir paleta de comandos (⌘K / Ctrl+K)"
-                    aria-label="Abrir paleta de comandos"
+                    className="h-9 hidden sm:flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs group"
+                    title={language === 'es' ? 'Buscar (Ctrl+K)' : 'Search (Ctrl+K)'}
+                    aria-label={language === 'es' ? 'Buscar en la página' : 'Search this page'}
                   >
                     <Terminal className="w-3.5 h-3.5 text-amber-500 group-hover:scale-110 transition-transform" />
-                    <span className="hidden xl:inline text-[11px] font-sans">Buscar</span>
+                    <span className="hidden xl:inline text-[11px] font-sans">{language === 'es' ? 'Buscar' : 'Search'}</span>
                     <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500">
                       ⌘K
                     </kbd>
-                  </button>
-                )}
-
-                {/* Terminal Quick Button */}
-                {onOpenTerminal && (
-                  <button
-                    id="btn-header-quick-terminal"
-                    onClick={onOpenTerminal}
-                    className="hidden md:flex h-9 items-center gap-1 px-2.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
-                    title="Abrir Shell Linux Maahcodev"
-                    aria-label="Abrir Terminal Linux"
-                  >
-                    <span className="text-emerald-500 font-bold">&gt;_</span>
-                    <span className="hidden xl:inline">Shell</span>
-                  </button>
-                )}
-
-                {/* API Docs Quick Button */}
-                {onOpenApiDocs && (
-                  <button
-                    id="btn-header-quick-api"
-                    onClick={onOpenApiDocs}
-                    className="hidden md:flex h-9 items-center gap-1 px-2.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
-                    title="Abrir FastAPI Swagger UI (/docs)"
-                    aria-label="Abrir FastAPI Swagger UI"
-                  >
-                    <span className="text-amber-500 font-bold">/docs</span>
                   </button>
                 )}
 
@@ -313,7 +286,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="flex items-center gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200"
                 >
                   <Terminal className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Buscar (⌘K)</span>
+                  <span>{language === 'es' ? 'Buscar' : 'Search'} (⌘K)</span>
                 </button>
               )}
 
@@ -375,7 +348,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
                 <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-                  Available
+                  {language === 'es' ? 'Disponible' : 'Available'}
                 </span>
               </div>
             </div>

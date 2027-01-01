@@ -26,12 +26,21 @@ export const TRANSLATIONS = {
       availableBadge: 'Disponible para proyectos seleccionados',
     },
     hero: {
-      badge: 'Disponible para proyectos seleccionados',
+      badge: 'Disponible para nuevos proyectos',
       sub: 'Marcos Alvarez · creador de Maahcodev',
-      titlePrimary: 'Python Backend &',
-      titleSecondary: 'Full-Stack Developer',
+      titlePrimary: 'Páginas web y sistemas',
+      titleSecondary: 'para que tu negocio no pierda clientes',
       description:
-        'Desarrollo APIs y aplicaciones web con Python y FastAPI, uniendo lógica de backend, interfaces accesibles y flujos de trabajo claros desde la idea inicial hasta una versión en producción.',
+        'Soy Marcos Alvarez, desarrollador web en Miami. Hago páginas en español e inglés y sistemas sencillos que te avisan cuando llega un cliente.',
+      btnBusiness: 'Quiero algo para mi negocio',
+      btnResume: 'Ver mi CV',
+      hireNote: '¿Buscas un desarrollador para tu equipo? Trabajo con Python, FastAPI, JavaScript y React.',
+      showcase: {
+        caption: 'FlowPilot, hecho por mí y funcionando en internet',
+        note: 'Datos inventados',
+        open: 'Abrir FlowPilot',
+        alt: 'Pantalla Hoy de FlowPilot: clientes que esperan una llamada, con botones para llamar o escribir por WhatsApp',
+      },
       btnViewProjects: 'Ver proyectos',
       btnStartProject: 'Iniciar proyecto',
       coreStackTitle: 'CORE STACK',
@@ -97,7 +106,9 @@ export const TRANSLATIONS = {
       sectionNumber: '02 / TRABAJOS SELECCIONADOS',
       title: 'Proyectos destacados',
       subtitle:
-        'Tres proyectos privados en desarrollo activo, con hitos verificables y evidencia técnica documentada.',
+        'FlowPilot está en internet y puedes abrirlo ahora mismo. Los otros tres son privados y los explico en su caso de estudio.',
+      btnOpenLive: 'Abrir FlowPilot',
+      liveLabel: 'En internet',
       filterAll: 'Todos los proyectos',
       filterFullstack: 'Full-Stack',
       filterBackend: 'Backend & APIs',
@@ -452,7 +463,7 @@ export const TRANSLATIONS = {
       openTerminal: 'Abrir Terminal Linux interactiva',
       openTerminalDesc: 'Shell interactivo con neofetch, pytest y comandos bash',
       openApiDocs: 'Explorador FastAPI Swagger (/docs)',
-      openApiDocsDesc: 'Probar endpoints en vivo con respuestas JSON reales',
+      openApiDocsDesc: 'Demostración con respuestas de ejemplo',
       openResume: 'Ver CV / Curriculum Vitae',
       openResumeDesc: 'Formato limpio apto para ATS con exportación a PDF y Markdown',
       openBenchmarks: 'Verificación técnica de proyectos',
@@ -569,12 +580,21 @@ export const TRANSLATIONS = {
       availableBadge: 'Available for selected projects',
     },
     hero: {
-      badge: 'Available for selected projects',
+      badge: 'Available for new projects',
       sub: 'Marcos Alvarez · creator of Maahcodev',
-      titlePrimary: 'Python Backend &',
-      titleSecondary: 'Full-Stack Developer',
+      titlePrimary: 'Websites and simple systems',
+      titleSecondary: 'so your business stops losing customers',
       description:
-        'I build APIs and web applications with Python and FastAPI, connecting backend logic, accessible interfaces, and clear workflows from idea to a working version.',
+        'I am Marcos Alvarez, a web developer in Miami. I build websites in English and Spanish, and simple systems that tell you when a customer arrives.',
+      btnBusiness: 'I need something for my business',
+      btnResume: 'See my résumé',
+      hireNote: 'Hiring a developer? I work with Python, FastAPI, JavaScript and React.',
+      showcase: {
+        caption: 'FlowPilot, built by me and live on the internet',
+        note: 'Invented data',
+        open: 'Open FlowPilot',
+        alt: 'FlowPilot Today screen: customers waiting for a call, with buttons to call or write on WhatsApp',
+      },
       btnViewProjects: 'View projects',
       btnStartProject: 'Start a project',
       coreStackTitle: 'CORE STACK',
@@ -640,7 +660,9 @@ export const TRANSLATIONS = {
       sectionNumber: '02 / SELECTED WORK',
       title: 'Featured projects',
       subtitle:
-        'Three private projects in active development, with working milestones and documented technical evidence.',
+        'FlowPilot is live and you can open it right now. The other three are private, and each case study explains them.',
+      btnOpenLive: 'Open FlowPilot',
+      liveLabel: 'Live',
       filterAll: 'All Projects',
       filterFullstack: 'Full-Stack',
       filterBackend: 'Backend & APIs',
@@ -995,7 +1017,7 @@ export const TRANSLATIONS = {
       openTerminal: 'Open Interactive Linux Shell',
       openTerminalDesc: 'Interactive terminal with neofetch, pytest, and bash commands',
       openApiDocs: 'FastAPI Swagger Explorer (/docs)',
-      openApiDocsDesc: 'Test live endpoints with real-time JSON responses',
+      openApiDocsDesc: 'Demonstration with sample responses',
       openResume: 'View CV / Professional Resume',
       openResumeDesc: 'Clean ATS-friendly format with PDF and Markdown export',
       openBenchmarks: 'Project technical verification',
@@ -1097,10 +1119,51 @@ export const TRANSLATIONS = {
   },
 };
 
+export const FLOWPILOT_URL = 'https://www.flowpilotplatform.com';
+
 export const PROJECTS_DATA: Project[] = [
   {
+    id: 'flowpilot',
+    number: '01 / LIVE',
+    title: 'FlowPilot',
+    badge: { es: 'En internet', en: 'Live' },
+    status: { es: 'En internet · prueba por invitación', en: 'Live · trial by invitation' },
+    accessType: 'public',
+    category: 'fullstack',
+    tagline: {
+      es: 'Para que un negocio de servicios no pierda clientes',
+      en: 'So a service business stops losing customers',
+    },
+    summary: {
+      es: 'El cliente deja su nombre y teléfono en un enlace. El dueño recibe un correo, ve a quién llamar primero y marca si ganó el trabajo. En español e inglés, pensado para el teléfono.',
+      en: 'The customer leaves a name and phone number on one link. The owner gets an e-mail, sees who to call first and marks the jobs won. In Spanish and English, designed for the phone.',
+    },
+    challenge: {
+      es: 'Los negocios pequeños pierden clientes porque los mensajes llegan por muchos sitios y nadie sabe a quién falta llamar.',
+      en: 'Small businesses lose customers because messages arrive in many places and nobody knows who is still waiting for a call.',
+    },
+    solution: {
+      es: 'Un solo enlace para recibir clientes, una lista que pone arriba al que más lleva esperando y botones para llamar o escribir por WhatsApp.',
+      en: 'One link to receive customers, a list that puts whoever has waited longest at the top, and buttons to call or write on WhatsApp.',
+    },
+    architectureNotes: {
+      es: 'Next.js y TypeScript con PostgreSQL. Cada negocio ve solo sus propios clientes, y el servidor lo comprueba en cada petición. Desarrollado con ayuda de herramientas de IA y con pruebas automáticas en cada cambio.',
+      en: 'Next.js and TypeScript with PostgreSQL. Each business sees only its own customers, checked by the server on every request. Developed with the help of AI tools, with automated tests on every change.',
+    },
+    keyDeliverables: {
+      es: ['Formulario público en español e inglés', 'Aviso por correo cuando llega un cliente', 'Lista ordenada por quién espera más', 'Datos separados para cada negocio', '150 pruebas automáticas'],
+      en: ['Public form in Spanish and English', 'E-mail notice when a customer arrives', 'List ordered by who has waited longest', 'Separate data for each business', '150 automated tests'],
+    },
+    technologies: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Tailwind CSS'],
+    metrics: [
+      { label: { es: 'Pruebas automáticas', en: 'Automated tests' }, value: '150' },
+      { label: { es: 'Idiomas', en: 'Languages' }, value: 'ES / EN' },
+    ],
+    mockup: { headerTag: 'flowpilotplatform.com', title: 'FLOWPILOT', elements: [] },
+  },
+  {
     id: 'familymovie',
-    number: '01 / FEATURED',
+    number: '02 / FAMILY MEDIA',
     title: 'FamilyMovie',
     badge: {
       es: 'Privado · v1 completo',
@@ -1176,7 +1239,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'cheatsheet',
-    number: '02 / LEARNING APP',
+    number: '03 / LEARNING APP',
     title: 'Cheat Sheet — Master Python 2026',
     badge: {
       es: 'Privado · En desarrollo',
@@ -1248,7 +1311,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'nodedrive',
-    number: '03 / PRIVATE CLOUD',
+    number: '04 / PRIVATE CLOUD',
     title: 'NodeDrive',
     badge: {
       es: 'Privado · En desarrollo',

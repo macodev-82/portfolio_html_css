@@ -76,19 +76,13 @@ export default function App() {
       {/* Main Content Sections */}
       <main id="main-content" tabIndex={-1} className="focus:outline-hidden">
         {/* Section 00: Hero */}
-        <Hero
-          onOpenTerminal={() => setIsTerminalOpen(true)}
-          onOpenApiDocs={() => setIsApiDocsOpen(true)}
-          onOpenResume={() => setIsResumeOpen(true)}
-        />
+        <Hero onOpenResume={() => setIsResumeOpen(true)} />
 
         {/* Section 01: Capabilities */}
         <Capabilities />
 
         {/* Section 02: Selected Work & Case Studies */}
         <FeaturedProjects
-          onOpenApiDocs={() => setIsApiDocsOpen(true)}
-          onOpenTerminal={() => setIsTerminalOpen(true)}
           onOpenProject={(project) => setSelectedProjectId(project.id)}
         />
 
@@ -131,7 +125,7 @@ export default function App() {
       />
 
       {/* Floating Quick Dock for Desktop Power Users */}
-      <div className="fixed bottom-5 right-5 z-40 hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-2xl backdrop-blur-md">
+      <div className="fixed bottom-5 right-5 z-40 hidden lg:flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-2xl backdrop-blur-md">
         <button
           onClick={() => setIsCommandPaletteOpen(true)}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-slate-950 text-xs font-mono transition-all group"

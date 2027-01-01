@@ -1,6 +1,6 @@
 # Maahcodev Portfolio
 
-Personal portfolio landing page for **Marcos Alvarez — Maahcodev**, focused on Python backend and full-stack web development.
+Personal portfolio landing page for **Marcos Alvarez — Maahcodev**, for two visitors: service businesses in Miami that need a website or a simple system, and teams hiring a Python / full-stack developer.
 
 **Live website:** https://maahcodev.dev/
 
@@ -34,7 +34,7 @@ The projects presented inside the portfolio also reflect practical work with tec
 
 ## Featured work
 
-The featured projects are private and currently in active development. The portfolio presents sanitized descriptions, documented milestones, verified features, and technology summaries without exposing private repositories or sensitive infrastructure.
+FlowPilot is live at https://www.flowpilotplatform.com. The other featured projects are private. The portfolio presents sanitized descriptions, documented milestones, verified features, and technology summaries without exposing private repositories or sensitive infrastructure.
 
 ## Run locally
 

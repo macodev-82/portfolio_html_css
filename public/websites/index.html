@@ -36,7 +36,7 @@
 
   <script>
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      if (localStorage.getItem('maahcodev_theme') === 'light') {
         document.documentElement.dataset.theme = 'light';
       }
     } catch {}
@@ -237,6 +237,41 @@
           <article class="websites-demo-card">
             <div class="websites-demo-media">
               <img
+                src="/assets/demos/limpieza-marea/hero.webp"
+                alt="Limpieza Marea, example website for a house-cleaning business"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="websites-demo-badge" data-i18n="websites-demo-fictional">Fictional demo</span>
+            </div>
+            <div class="websites-demo-content">
+              <div class="websites-demo-meta">
+                <span data-i18n="websites-marea-type">One-page website</span>
+                <span aria-hidden="true">01 / 02</span>
+              </div>
+              <h3>LIMPIEZA MAREA</h3>
+              <p data-i18n="websites-marea-description">
+                A bright one-page site in Spanish for a house-cleaning business:
+                services, before and after, how to ask for a price, and buttons
+                for WhatsApp and calls.
+              </p>
+              <ul class="websites-demo-tags">
+                <li>WhatsApp</li>
+                <li data-i18n="websites-demo-tag-before-after">Before/After</li>
+                <li data-i18n="websites-demo-tag-responsive">Responsive</li>
+              </ul>
+              <div class="websites-demo-actions">
+                <a href="/demos/limpieza-marea/" class="studio-button studio-button--primary">
+                  <span data-i18n="websites-demo-live">Live Demo</span>
+                  <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="websites-demo-card">
+            <div class="websites-demo-media">
+              <img
                 src="/assets/demos/claranest/hero-claranest.webp"
                 alt="CLARANEST — premium residential cleaning platform preview"
                 loading="lazy"
@@ -250,19 +285,13 @@
 
             <div class="websites-demo-content">
               <div class="websites-demo-meta">
-                <span data-i18n="websites-demo-type">Service platform &amp; architecture showcase</span>
-                <span aria-hidden="true">01 / 01</span>
+                <span data-i18n="websites-demo-type">Booking platform concept</span>
+                <span aria-hidden="true">02 / 02</span>
               </div>
 
               <h3>CLARANEST</h3>
 
-              <p data-i18n="websites-demo-description">
-                A premium bilingual residential cleaning platform with a
-                real-time quoting and booking engine, live service tracking
-                and a before/after showcase — paired with an interactive
-                enterprise architecture demo covering microservices,
-                observability, security and CI/CD.
-              </p>
+              <p data-i18n="websites-demo-description">A bilingual concept for a residential cleaning company: an instant price estimator, booking, live service tracking and a before/after comparison.</p>
 
               <ul class="websites-demo-tags">
                 <li data-i18n="websites-demo-tag-estimator">Interactive Estimator</li>
@@ -290,40 +319,12 @@
                     decoding="async"
                   >
                 </li>
-                <li>
-                  <img
-                    src="/assets/demos/claranest/gallery-architecture.webp"
-                    alt="CLARANEST microservices architecture showcase"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </li>
-                <li>
-                  <img
-                    src="/assets/demos/claranest/gallery-cicd.webp"
-                    alt="CLARANEST CI/CD pipeline showcase"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </li>
               </ul>
 
               <div class="websites-demo-actions">
                 <a
-                  href="https://claranest.vercel.app"
-                  class="studio-button studio-button--primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span data-i18n="websites-demo-live">Live Demo</span>
-                  <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M14 7l5 5-5 5"></path>
-                  </svg>
-                </a>
-
-                <a
                   href="/#contact"
-                  class="studio-button studio-button--secondary"
+                  class="studio-button studio-button--primary"
                 >
                   <span data-i18n="websites-demo-similar">
                     Request a Similar Project

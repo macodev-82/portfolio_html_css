@@ -1,45 +1,24 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { PROJECTS_DATA } from '../data/translations';
+import { FLOWPILOT_URL, PROJECTS_DATA } from '../data/translations';
 import { Project } from '../types';
-import {
-  Lock,
-  ExternalLink,
-  FolderGit2,
-  CheckCircle2,
-  ChevronRight,
-  Terminal,
-  Sparkles,
-  Layers,
-  Search
-} from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight, Check, Lock } from 'lucide-react';
+import { motion } from 'motion/react';
 import { SectionGlow } from './Atmosphere';
 
 interface FeaturedProjectsProps {
-  onOpenApiDocs?: () => void;
-  onOpenTerminal?: () => void;
   onOpenProject: (project: Project) => void;
 }
 
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
-  onOpenApiDocs,
-  onOpenTerminal,
   onOpenProject,
 }) => {
   const { t, language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<'all' | 'fullstack' | 'backend' | 'learning'>('all');
 
-  const filteredProjects = PROJECTS_DATA.filter((p) => {
-    if (activeFilter === 'all') return true;
-    if (activeFilter === 'fullstack') return p.category === 'fullstack';
-    if (activeFilter === 'backend') return p.category === 'backend' || p.category === 'fullstack';
-    if (activeFilter === 'learning') return p.category === 'learning' || p.category === 'lab';
-    return true;
-  });
-
   const familyMovie = PROJECTS_DATA.find(p => p.id === 'familymovie')!;
-  const otherProjects = PROJECTS_DATA.filter(p => p.id !== 'familymovie');
+  const flowPilot = PROJECTS_DATA.find(p => p.id === 'flowpilot')!;
+  const otherProjects = PROJECTS_DATA.filter(p => p.id !== 'familymovie' && p.id !== 'flowpilot');
 
   return (
     <section
@@ -89,7 +68,52 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
         {/* Projects Display */}
         <div className="space-y-8">
 
-          {/* Main Featured Project: FamilyMovie (Large Hero Card) */}
+          {/* FlowPilot: the one anybody can open. */}
+          {(activeFilter === 'all' || activeFilter === 'fullstack') && (
+            <article className="atmos-card grid grid-cols-1 lg:grid-cols-12 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="lg:col-span-7 bg-slate-200 dark:bg-slate-950 p-4 sm:p-6 flex items-center">
+                <img
+                  src={`/assets/demos/flowpilot/today-desktop-${language}.webp`}
+                  alt={t.hero.showcase.alt}
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
+                  className="w-full h-auto rounded-lg shadow-lg"
+                />
+              </div>
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">{flowPilot.number}</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/30">
+                    {t.projects.liveLabel}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{flowPilot.title}</h3>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">{flowPilot.summary[language]}</p>
+                <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                  {flowPilot.keyDeliverables[language].map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{flowPilot.architectureNotes[language]}</p>
+                <a
+                  id="btn-open-flowpilot"
+                  href={FLOWPILOT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto self-start inline-flex items-center gap-2 min-h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition-colors"
+                >
+                  {t.projects.btnOpenLive}
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </article>
+          )}
+
+          {/* FamilyMovie (Large Hero Card) */}
           {(activeFilter === 'all' || activeFilter === 'fullstack') && (
             <motion.div
               layout
@@ -322,45 +346,6 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                   </div>
                 </motion.div>
               ))}
-          </div>
-
-          {/* Interactive Project Telemetry & API Strip */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
-              <div className="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                <Terminal className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white block">
-                  ¿Quieres probar los endpoints y suites de prueba en vivo?
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  Explora la documentación interactiva OpenAPI 3.1.0 o ejecuta pytest en el shell web.
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-              {onOpenApiDocs && (
-                <button
-                  id="btn-projects-open-api"
-                  onClick={onOpenApiDocs}
-                  className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 transition-colors shadow-2xs"
-                >
-                  <span className="text-amber-500">/docs</span> Swagger
-                </button>
-              )}
-
-              {onOpenTerminal && (
-                <button
-                  id="btn-projects-open-terminal"
-                  onClick={onOpenTerminal}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-mono font-bold hover:opacity-90 transition-opacity shadow-2xs"
-                >
-                  &gt;_ Terminal
-                </button>
-              )}
-            </div>
           </div>
 
         </div>
